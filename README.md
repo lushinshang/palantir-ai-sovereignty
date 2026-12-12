@@ -46,4 +46,9 @@
 
 ## 交付狀態
 
-- **僅本機完成與驗收**（未發布至公開遠端、未建立獨立 Git 推送）。
+- **已發布（2026-12-12）**
+  - 公開網址：https://lushinshang.github.io/palantir-ai-sovereignty/
+  - GitHub Repository：https://github.com/lushinshang/palantir-ai-sovereignty （commit `abf6d8a`）
+  - 譯文與播放器：
+    - [專訪全文譯文](https://lushinshang.github.io/palantir-ai-sovereignty/translation-interview.html)｜[專訪雙語播放器](https://lushinshang.github.io/palantir-ai-sovereignty/player-interview.html)
+    - [AIPCon 12 全文譯文](https://lushinshang.github.io/palantir-ai-sovereignty/translation-aipcon12.html)｜[AIPCon 12 雙語播放器](https://lushinshang.github.io/palantir-ai-sovereignty/player-aipcon12.html)

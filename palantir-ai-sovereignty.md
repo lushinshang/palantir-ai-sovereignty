@@ -56,7 +56,9 @@ Foundry 是 Palantir 整合資料與建立營運應用的平台；AIP（Artifici
 
 2026 年 12 月，Palantir 與模型公司 Thinking Machines Lab 宣布合作：將 Inkling 開放權重模型和 Tinker 微調平台接入 Palantir 企業環境。微調是用特定資料繼續調整既有模型，讓它更適合某些任務；依[雙方聯合公告](https://markets.financialcontent.com/lightport.lightport5/article/bizwire-2026-12-10-palantir-and-thinking-machines-lab-partner-to-enable-commercial-customers-to-train-and-own-their-ai-models)，客戶可使用企業決策紀錄建立訓練資料，並擁有微調後的權重及底層資料。
 
-這個安排讓企業有機會把特定領域的經驗留在可掌握的模型資產中，而不是每次都把相同背景重新交給外部服務。但資料可用於訓練並不等於應該直接使用：歷史決策可能含有錯誤、偏見或個資；過去的人工判斷也可能已不符合新法規。
+Thinking Machines Lab 是前 OpenAI 技術長 Mira Murati 在 2025 年創立的公司，前 OpenAI 共同創辦人 John Schulman 擔任首席科學家。多數大廠把模型包成聊天機器人，只透過封閉 API 開放使用；這家公司押的是開放權重加上客製化微調。它的 Inkling 模型家族以 Apache 2.0 授權釋出，2026 年 11 月推出第二代的 Inkling 2 Small，以及小到能在筆電上跑的 Inkling 2 Mini；Tinker 則替客戶處理分散式 GPU 訓練的麻煩事。兩家各補一塊：Thinking Machines 給的是能下載、能微調的模型和訓練工具，Palantir 負責把企業決策紀錄整理好，再透過 Ontology 與 AIP 接回實際工作流程。
+
+照這個安排，企業可以把特定領域的經驗留在自己掌握的模型裡，不必每次都把同樣的背景重新交給外部服務。但資料能拿來訓練，不表示就該直接拿來用：歷史決策可能含有錯誤、偏見或個資；過去的人工判斷也可能已不符合新法規。
 
 > 重點：模型把慣例學得更快，也可能把舊問題複製得更快。
 
@@ -84,7 +86,7 @@ Karp 在大會上把企業主權說成從運算資源到執行的整套掌握能
 
 ## 系統決策流程：先決定錯誤的代價
 
-一項企業 AI 專案可以從小而明確的任務開始，例如辨認可能缺料的訂單，而不是先承諾重建整間公司。以下是本文依兩場談話與產品架構整理的決策鏈；它不是 Palantir 公布的標準作業程序。
+一項企業 AI 專案可以從小而明確的任務開始，例如辨認可能缺料的訂單，不必一開始就承諾重建整間公司。以下是本文依兩場談話與產品架構整理的決策鏈；它不是 Palantir 公布的標準作業程序。
 
 ![企業 AI 導入決策鏈](images/fig-decision-flow-zh.svg)
 *圖：從業務任務到人工把關的企業 AI 導入決策鏈（依導讀正文整理）。*
@@ -136,6 +138,7 @@ Palantir 提供了一種把模型接進企業決策的方案，也有充分的�
 - [Palantir：Palantir CEO Alex Karp Opening Remarks | AIPCon 12](https://www.youtube.com/watch?v=NOeI8IakioU)，2026-12-10。
 - [Palantir：The Ontology system](https://www.palantir.com/docs/foundry/architecture-center/ontology-system)，架構文件。
 - [Palantir 與 Thinking Machines Lab：合作聯合公告](https://markets.financialcontent.com/lightport.lightport5/article/bizwire-2026-12-10-palantir-and-thinking-machines-lab-partner-to-enable-commercial-customers-to-train-and-own-their-ai-models)，2026-12-10。
+- [Thinking Machines Lab 官方網站](https://thinkingmachines.ai/)。
 - [波蘭國防部：採用人工智慧軍事技術公告](https://www.gov.pl/web/obrona-narodowa/wojsko-polskie-siega-po-nowoczesne-i-sprawdzone-technologie-wykorzystujace-sztuczna-inteligencje)，2026-11-27。
 - [美國眾議員 Gottheimer：TRACE Act 提案公告](https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools)，2026-12-09；[法案草案](https://d12t4t5x3vyizu.cloudfront.net/gottheimer.house.gov/uploads/2026/12/TRACE_Act_xml.pdf)。
 - [Microsoft：AI safety can’t wait](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/)，2026-12-08。
