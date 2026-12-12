@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f7b6c%27/%3E%3Cpath d=%27M12 46 26 30l8 8 18-22%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>當企業把決策交給 AI，誰還握有控制權？</title>
+<meta name="description" content="從 Alex Karp 的兩場談話，看模型、企業知識與主權的實際邊界">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="當企業把決策交給 AI，誰還握有控制權？">
+<meta property="og:description" content="從 Alex Karp 的兩場談話，看模型、企業知識與主權的實際邊界">
+<meta property="og:image" content="https://lushinshang.github.io/palantir-ai-sovereignty/images/hero-16x9.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="企業核心資料與多模型管線之間的控制邊界概念圖">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="當企業把決策交給 AI，誰還握有控制權？">
+<meta name="twitter:description" content="從 Alex Karp 的兩場談話，看模型、企業知識與主權的實際邊界">
+<meta name="twitter:image" content="https://lushinshang.github.io/palantir-ai-sovereignty/images/hero-16x9.webp">
+<meta property="og:url" content="https://lushinshang.github.io/palantir-ai-sovereignty/">
+<style>
+:root{
+  --bg:#f9f7f4; --surface:#fffdf9; --ink:#1a1a1a; --muted:#5f5b54; --line:#e4dfd6;
+  --accent:#0f7b6c; --accent-ink:#0b5c51; --note:#f0ebe1; --code:#ece6d8; --link:#1f5f99;
+  --card:#fff6e8; --card-line:#e8c99a; --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1b1a18; --surface:#26241f; --ink:#ece8de; --muted:#aaa497; --line:#3a3730;
+    --accent:#4fc1ad; --accent-ink:#7fd6c6; --note:#2f2c25; --code:#33302a; --link:#8fbde8;
+    --card:#2d2820; --card-line:#5b4a30; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;z-index:300}
+.skip:focus{left:8px;top:8px}
+nav.toc{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1120px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;-webkit-overflow-scrolling:touch;min-height:52px;align-items:center}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:inline-block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;min-height:36px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--note);color:var(--ink)}
+a{color:var(--link);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--accent-ink);font-weight:700;letter-spacing:0;font-size:14px}
+h1{margin:0 auto 14px;max-width:820px;font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.3;text-wrap:balance}
+.byline{margin:0 0 6px;color:var(--muted);font-size:14px}
+.video-link{margin:0 0 28px;font-size:14px}
+figure{margin:32px 0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:var(--ar-d,16/9);object-fit:contain;border-radius:12px;
+  box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in}
+@media (max-width:640px){figure picture img{aspect-ratio:var(--ar-m,9/16)}}
+@media (max-width:640px){figure.hero-figure picture img{max-width:300px;margin:0 auto}}
+figure.hero-figure{max-width:720px;margin-left:auto;margin-right:auto}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p.figcap{margin:-18px auto 1.4em;text-align:center;font-size:14px;color:var(--muted)}
+figcaption{margin:10px auto 0;max-width:720px;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
+article{max-width:720px;margin:0 auto}
+article figure.section-figure{margin-left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px))}
+h2{margin:56px 0 12px;font-size:1.55rem;line-height:1.4;scroll-margin-top:72px;text-wrap:balance;
+  border-left:5px solid var(--accent);padding-left:14px;margin-left:-19px}
+h3{margin:36px 0 8px;font-size:1.2rem;line-height:1.45}
+p{margin:0 0 1.1em}
+ul,ol{margin:0 0 1.2em;padding-left:1.4em}
+li{margin:.35em 0}
+strong{font-weight:700}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+section.summary-card{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:6px 22px 10px;margin:24px 0 8px;box-shadow:var(--shadow)}
+section.summary-card h2{margin:14px 0 8px;font-size:1.2rem;border-left:0;padding-left:0;margin-left:0}
+section.summary-card p{margin:0 0 .8em;font-size:16.5px}
+ol.takeaways{padding-left:1.6em}
+ol.takeaways li{margin:.8em 0;padding-left:.2em}
+ol.takeaways li::marker{color:var(--accent-ink);font-weight:700}
+ul.sources li{overflow-wrap:anywhere}
+aside.note{background:var(--note);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;color:var(--ink)}
+aside.note p,aside.note ul{margin:0 0 .6em}
+aside.note ul{padding-left:1.3em}
+figure.diagram{margin:28px 0}
+.mermaid-scroll{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;-webkit-overflow-scrolling:touch}
+.mermaid-scroll pre{margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}
+.mermaid-scroll svg{display:block;margin:0 auto;height:auto;max-width:100%}
+.table-scroll{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.55}
+.table-scroll th,.table-scroll td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table-scroll th{background:var(--note);font-weight:700}
+.table-scroll tr:last-child td{border-bottom:0}
+.table-scroll td.k{font-weight:600;white-space:nowrap}
+.table-scroll td.nw{white-space:nowrap}
+.table-scroll.wide{margin-left:50%;transform:translateX(-50%);width:min(1040px,calc(100vw - 32px))}
+@media (max-width:640px){.table-scroll.wide{margin-left:0;transform:none;width:auto}}
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table{min-width:0}
+  .table-scroll thead{position:absolute;left:-9999px}
+  .table-scroll tr,.table-scroll td{display:block}
+  .table-scroll tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .table-scroll tr:last-child{border-bottom:0}
+  .table-scroll td{padding:2px 0;border:0}
+  .table-scroll td.k{color:var(--accent-ink);white-space:normal}
+  .table-scroll td.nw{white-space:normal}
+  .table-scroll td::before{content:attr(data-label) "：";font-weight:700;color:var(--muted);font-size:13px}
+}
+
+p.lede{margin:0 auto 10px;max-width:760px;color:var(--muted);font-size:16px;line-height:1.65}
+footer{max-width:720px;margin:64px auto 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,18,14,.9);align-items:center;justify-content:center;padding:24px}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+.lightbox button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;
+  background:#fff;color:#222;font-size:15px;cursor:pointer}
+@media (max-width:760px){
+  h2{margin-left:0;border-left:0;padding-left:0;border-top:3px solid var(--accent);padding-top:10px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page{padding:0 16px 64px}
+  header.hero{padding-top:36px}
+  h2{font-size:1.35rem}
+  section.summary-card{padding:4px 16px 8px}
+}
+</style>
+<style data-theme>
+/* theme: custom */
+:root{--bg:#faf9f5;--surface:#f5f0e8;--ink:#141413;--muted:#5c5a54;--line:#e6dfd8;--accent:#cc785c;--accent-ink:#984b33;--note:#f5f0e8;--code:#ece6d8;--link:#984b33;--card:#ffffff;--card-line:#ebe6df;--shadow:0 6px 24px rgba(40,30,10,.08);--th-signal:var(--accent);--th-on-accent:#111111;}
+@media (prefers-color-scheme: dark){:root{--bg:#181715;--surface:#1f1e1b;--ink:#faf9f5;--muted:#a8a49c;--line:#383530;--accent:#d9896e;--accent-ink:#e49b82;--note:#252320;--code:#33302a;--link:#e49b82;--card:#252320;--card-line:#383530;--shadow:0 6px 24px rgba(0,0,0,.35);--th-signal:var(--accent);--th-on-accent:#111111;}}
+.skip{color:var(--th-on-accent)}
+h1{word-break:keep-all;overflow-wrap:anywhere;}
+</style>
+<style data-polish>
+/* .gh-ui 架構與決策索引（純 CSS 零 JS 篩選＋兩層手風琴） */
+.gh-ui {
+  --gh-canvas: #faf9f5;
+  --gh-surface: #f5f0e8;
+  --gh-card: #ffffff;
+  --gh-ink: #141413;
+  --gh-body: #3d3d3a;
+  --gh-muted: #5c5a54;
+  --gh-hairline: #e6dfd8;
+  --gh-hairline-soft: #ebe6df;
+  --gh-accent: #cc785c;
+  --gh-accent-active: #984b33;
+  --gh-pill-bg: #efe9de;
+  background: var(--gh-canvas);
+  color: var(--gh-body);
+  border: 1px solid var(--gh-hairline);
+  border-radius: 16px;
+  padding: 20px 16px;
+  margin: 2.2rem 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.55;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+.gh-ui *, .gh-ui *::before, .gh-ui *::after { box-sizing: border-box; }
+@media (prefers-color-scheme: dark) {
+  .gh-ui {
+    --gh-canvas: #181715;
+    --gh-surface: #1f1e1b;
+    --gh-card: #252320;
+    --gh-ink: #faf9f5;
+    --gh-body: #e6dfd8;
+    --gh-muted: #a8a49c;
+    --gh-hairline: #383530;
+    --gh-hairline-soft: #2e2c28;
+    --gh-accent: #d9896e;
+    --gh-accent-active: #e49b82;
+    --gh-pill-bg: #2a2723;
+  }
+}
+.gh-hero {
+  background: var(--gh-surface);
+  border: 1px solid var(--gh-hairline);
+  border-radius: 12px;
+  padding: 18px 16px;
+  margin-bottom: 16px;
+}
+.gh-hero-title {
+  margin: 0 0 6px 0;
+  color: var(--gh-ink);
+  font-family: Georgia, "Noto Serif TC", "Songti TC", serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.gh-lead {
+  margin: 0 0 12px 0;
+  color: var(--gh-body);
+  font-size: 14px;
+}
+.gh-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.gh-stat {
+  background: var(--gh-card);
+  border: 1px solid var(--gh-hairline);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.gh-stat-num {
+  display: block;
+  color: var(--gh-ink);
+  font-family: Georgia, "Noto Serif TC", serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.gh-stat-lbl {
+  display: block;
+  color: var(--gh-muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+.gh-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.gh-ui a.gh-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 9999px;
+  background: var(--gh-pill-bg); border: 1px solid var(--gh-hairline);
+  color: var(--gh-ink); font-size: 13px; font-weight: 500; text-decoration: none;
+}
+.gh-ui a.gh-pill:hover { border-color: var(--gh-accent); color: var(--gh-accent-active); }
+.gh-pill-cnt { color: var(--gh-muted); font-size: 12px; }
+.gh-flt-anchor { display: block; height: 0; overflow: hidden; scroll-margin-top: 72px; }
+.gh-filter { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--gh-hairline); }
+.gh-filter-lbl { display: block; color: var(--gh-muted); font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+.gh-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.gh-ui a.gh-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 9999px;
+  background: var(--gh-card); border: 1px solid var(--gh-hairline);
+  color: var(--gh-body); font-size: 12.5px; font-weight: 500; text-decoration: none;
+}
+.gh-ui a.gh-chip:hover { border-color: var(--gh-accent); color: var(--gh-accent-active); }
+.gh-ui a.gh-chip-all { background: var(--gh-ink); color: var(--gh-canvas); border-color: var(--gh-ink); }
+.gh-chip-cnt { color: var(--gh-muted); font-size: 11.5px; }
+.gh-ui a.gh-chip-all .gh-chip-cnt { color: var(--gh-hairline); }
+.gh-fbar {
+  display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  background: var(--gh-card); border: 1px solid var(--gh-accent); border-radius: 10px;
+  padding: 10px 14px; margin-bottom: 14px; font-size: 13px; color: var(--gh-ink);
+}
+.gh-fmsg { display: none; }
+.gh-ui a.gh-fclear {
+  padding: 3px 10px; border-radius: 9999px; background: var(--gh-pill-bg);
+  border: 1px solid var(--gh-hairline); color: var(--gh-accent-active);
+  font-size: 12px; font-weight: 600; text-decoration: none;
+}
+.gh-section {
+  background: var(--gh-surface); border: 1px solid var(--gh-hairline);
+  border-radius: 12px; padding: 14px; margin-bottom: 12px;
+}
+.gh-section summary.gh-section-head {
+  list-style: none; cursor: pointer; display: flex; align-items: center;
+  justify-content: space-between; gap: 10px; color: var(--gh-ink);
+}
+.gh-section summary.gh-section-head::-webkit-details-marker { display: none; }
+.gh-sec-main { min-width: 0; }
+.gh-sec-title { display: block; font-size: 16.5px; font-weight: 600; color: var(--gh-ink); line-height: 1.35; }
+.gh-sec-title::before { content: "▸ "; color: var(--gh-accent); font-weight: 700; }
+.gh-section[open] > summary .gh-sec-title::before { content: "▾ "; }
+.gh-sec-sub { display: block; font-size: 13px; color: var(--gh-muted); margin-top: 2px; }
+.gh-sec-badge {
+  flex-shrink: 0; padding: 3px 10px; border-radius: 9999px;
+  background: var(--gh-card); border: 1px solid var(--gh-hairline);
+  color: var(--gh-accent-active); font-size: 12px; font-weight: 600;
+}
+.gh-subs { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.gh-sub {
+  background: var(--gh-canvas); border: 1px solid var(--gh-hairline-soft);
+  border-radius: 10px; padding: 10px 12px;
+}
+.gh-sub[open] { border-color: var(--gh-hairline); }
+.gh-sub summary.gh-sub-head {
+  list-style: none; cursor: pointer; display: flex; align-items: center;
+  justify-content: space-between; gap: 8px; color: var(--gh-ink);
+  font-size: 14.5px; font-weight: 600; line-height: 1.4;
+}
+.gh-sub summary.gh-sub-head::-webkit-details-marker { display: none; }
+.gh-sub-title { min-width: 0; }
+.gh-sub-title::before { content: "▸ "; color: var(--gh-accent); }
+.gh-sub[open] > summary .gh-sub-title::before { content: "▾ "; }
+.gh-sub-cnt { flex-shrink: 0; color: var(--gh-muted); font-size: 12px; font-weight: 500; }
+.gh-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+@media (min-width: 680px) {
+  .gh-ui { padding: 22px; }
+  .gh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.gh-card {
+  background: var(--gh-card); border: 1px solid var(--gh-hairline-soft);
+  border-radius: 8px; padding: 12px 14px; min-width: 0;
+}
+.gh-card:hover { border-color: var(--gh-accent); }
+.gh-card-title {
+  display: block; color: var(--gh-accent-active);
+  font-size: 14px; font-weight: 700; line-height: 1.4; margin-bottom: 5px;
+}
+.gh-card-desc {
+  margin: 0; color: var(--gh-body); font-size: 13.5px; line-height: 1.55; overflow-wrap: anywhere;
+}
+.gh-back-wrap { margin-top: 10px; text-align: right; }
+.gh-ui a.gh-back { color: var(--gh-muted); font-size: 12px; text-decoration: none; }
+.gh-ui a.gh-back:hover { color: var(--gh-accent-active); }
+.gh-foot { margin: 8px 2px 0 2px; color: var(--gh-muted); font-size: 12px; text-align: center; }
+.gh-ui a:focus-visible, .gh-section summary:focus-visible, .gh-sub summary:focus-visible {
+  outline: 2px solid var(--gh-accent); outline-offset: 2px; border-radius: 4px;
+}
+
+/* 純 CSS 篩選邏輯 */
+#f-arch:target ~ .gh-hero a.gh-chip-all,
+#f-sov:target ~ .gh-hero a.gh-chip-all,
+#f-gov:target ~ .gh-hero a.gh-chip-all,
+#f-eval:target ~ .gh-hero a.gh-chip-all,
+#f-terms:target ~ .gh-hero a.gh-chip-all {
+  background: var(--gh-card); color: var(--gh-body); border-color: var(--gh-hairline);
+}
+#f-arch:target ~ .gh-hero a.gh-chip[href="#f-arch"],
+#f-sov:target ~ .gh-hero a.gh-chip[href="#f-sov"],
+#f-gov:target ~ .gh-hero a.gh-chip[href="#f-gov"],
+#f-eval:target ~ .gh-hero a.gh-chip[href="#f-eval"],
+#f-terms:target ~ .gh-hero a.gh-chip[href="#f-terms"] {
+  background: var(--gh-accent); color: #ffffff; border-color: var(--gh-accent);
+}
+#f-arch:target ~ .gh-fbar, #f-sov:target ~ .gh-fbar, #f-gov:target ~ .gh-fbar, #f-eval:target ~ .gh-fbar, #f-terms:target ~ .gh-fbar { display: flex; }
+#f-arch:target ~ .gh-fbar .gh-fmsg-arch { display: inline; }
+#f-sov:target ~ .gh-fbar .gh-fmsg-sov { display: inline; }
+#f-gov:target ~ .gh-fbar .gh-fmsg-gov { display: inline; }
+#f-eval:target ~ .gh-fbar .gh-fmsg-eval { display: inline; }
+#f-terms:target ~ .gh-fbar .gh-fmsg-terms { display: inline; }
+
+#f-arch:target ~ .gh-section:not(.t-arch), #f-arch:target ~ .gh-section .gh-sub:not(.t-arch), #f-arch:target ~ .gh-section .gh-card:not(.t-arch), #f-arch:target ~ .gh-section .gh-sec-badge, #f-arch:target ~ .gh-section .gh-sub-cnt { display: none; }
+#f-sov:target ~ .gh-section:not(.t-sov), #f-sov:target ~ .gh-section .gh-sub:not(.t-sov), #f-sov:target ~ .gh-section .gh-card:not(.t-sov), #f-sov:target ~ .gh-section .gh-sec-badge, #f-sov:target ~ .gh-section .gh-sub-cnt { display: none; }
+#f-gov:target ~ .gh-section:not(.t-gov), #f-gov:target ~ .gh-section .gh-sub:not(.t-gov), #f-gov:target ~ .gh-section .gh-card:not(.t-gov), #f-gov:target ~ .gh-section .gh-sec-badge, #f-gov:target ~ .gh-section .gh-sub-cnt { display: none; }
+#f-eval:target ~ .gh-section:not(.t-eval), #f-eval:target ~ .gh-section .gh-sub:not(.t-eval), #f-eval:target ~ .gh-section .gh-card:not(.t-eval), #f-eval:target ~ .gh-section .gh-sec-badge, #f-eval:target ~ .gh-section .gh-sub-cnt { display: none; }
+#f-terms:target ~ .gh-section:not(.t-terms), #f-terms:target ~ .gh-section .gh-sub:not(.t-terms), #f-terms:target ~ .gh-section .gh-card:not(.t-terms), #f-terms:target ~ .gh-section .gh-sec-badge, #f-terms:target ~ .gh-section .gh-sub-cnt { display: none; }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav class="toc" aria-label="章節導覽"><ul><li><a href="#sec-1" title="本體論：把資料接回可以採取的行動">本體論</a></li><li><a href="#sec-2" title="開放權重能買回什麼？">開放權重</a></li><li><a href="#sec-3" title="主權與控制權：不是下載權重就結束">控制權比較</a></li><li><a href="#sec-4" title="系統決策流程：先決定錯誤的代價">決策流程</a></li><li><a href="#sec-5" title="開放、監管與國家競爭的張力">監管與競爭</a></li><li><a href="#sec-6" title="保護長期願景，也集中公司權力">公司治理</a></li><li><a href="#sec-7" title="結論：先把換手的能力留下來">實務結論</a></li><li><a href="#sec-8" title="製作說明">製作說明</a></li><li><a href="#sec-9" title="來源清單">來源清單</a></li></ul></nav>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">整合深度導讀</p>
+<h1>當企業把決策交給 AI，誰還握有控制權？</h1>
+<p class="lede">從 Alex Karp 的兩場談話，看模型、企業知識與主權的實際邊界</p>
+<p class="byline">整理：2026-12-12　資料截至 2026-12-12</p>
+</header>
+<main id="main"><article>
+<aside class="note"><p>本導讀的分析與撰稿由 AI 模型完成，不是人類分析，也沒有經過人工逐句校稿。</p></aside>
+<figure class="hero-figure"><picture><source media="(max-width: 640px)" srcset="images/hero-9x16.webp"><img src="images/hero-16x9.webp" alt="企業核心資料與多模型管線概念封面" width="1672" height="941" loading="eager" style="--ar-d:1672/941;--ar-m:941/1672" tabindex="0" role="button" aria-label="放大圖片：企業核心資料與多模型管線概念封面"></picture><figcaption>圖：企業核心資料與多模型管線之間的控制邊界概念圖。</figcaption></figure>
+<p>一家製造商想用人工智慧預測零件短缺。模型讀完採購紀錄，很快建議更換供應商；但那家供應商是否通過認證、替代零件能否用在現有產品、誰有權批准追加預算，答案散落在不同系統和員工腦中。即使建議寫得再流暢，錯誤的訂單仍可能讓產線停擺。</p>
+<p>這正是 Palantir 執行長 Alex Karp 在兩場談話中反覆追問的事：<strong>企業買到模型能力之後，還能否掌握自己的資料、業務邏輯與決策？</strong>他在媒體訪談中談開放權重（讓使用者取得模型參數的做法）、模型供應商與美國科技競爭；在自家公司客戶大會 AIPCon 12 的開場演講中，則把相同論點放進企業營運。前者有主持人追問，後者是面向客戶與合作夥伴的銷售敘事。兩場都有助於理解 Palantir 的策略，但說到底都是公司領導人的立場。</p>
+<p>Karp 對模型排行的懷疑有實際意義：公開測試成績未必能預測採購建議在特定企業能否使用。他主張價值來自模型、企業資料、應用系統及部署人員的組合（訪談 <a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=491s" target="_blank" rel="noopener noreferrer">08:11</a>）。基準測試不是沒用，<strong>只是不能代替拿真實工作、錯誤成本與權限限制去做的驗證。</strong></p>
+<h2 id="sec-1">本體論：把資料接回可以採取的行動</h2>
+<p>回到零件短缺。訂單資料表可能有供應商代碼，工程文件寫著零件相容條件，採購系統另存核准權限。把這些資料餵給模型，和讓系統知道「這張訂單屬於哪條產線、替代零件是否合格、哪個主管能核准」是兩件事。</p>
+<p>Palantir 把這層企業事物、彼此關係、可執行動作及相關管控稱為本體論（Ontology）。它可以把「供應商」「零件」「訂單」表示成有關聯的物件，再讓應用程式依規則查詢和執行動作。<a href="https://www.palantir.com/docs/foundry/architecture-center/ontology-system" target="_blank" rel="noopener noreferrer">Palantir 架構文件</a>把重點放在連接企業決策與營運流程，不止於把資料集中起來。</p>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-ontology-zh-mobile.svg"><img src="images/fig-ontology-zh.svg" alt="企業 AI 主權系統分層示意" width="1200" height="675" loading="lazy" style="--ar-d:1200/675;--ar-m:720/1280" tabindex="0" role="button" aria-label="放大圖片：企業 AI 主權系統分層示意"></picture><figcaption>圖：依 Palantir 架構文件與兩支影片整理之企業 AI 主權系統分層示意（非官方技術規格書）。</figcaption></figure>
+<p>這裡的「本體論」原本就是資訊科學中描述概念與關係的通用名詞，早於 Palantir；本文談的是該公司在產品裡的特定實作。Karp 在大會上回顧早年嘗試結合文字與結構化資料的歷程（<a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=89s" target="_blank" rel="noopener noreferrer">01:29</a>），也口述第一個產品用於美國特種作戰司令部（<a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=43s" target="_blank" rel="noopener noreferrer">00:43</a>）。他並稱本體論是公司早期團隊想出的概念；這是他對公司歷史的說法，不代表 Palantir 發明了整個本體論領域。</p>
+<p>Foundry 是 Palantir 整合資料與建立營運應用的平台；AIP（Artificial Intelligence Platform）是其把 AI 模型連接企業工作流程的平台。前線部署工程師（FDE）則是在客戶現場理解問題、調整與部署系統的工程角色。三者分屬平台、模型應用與人員，不該混成同一個產品看；放在一起看，意思倒很清楚：<strong>模型要進入現場，必須有人把資料定義、權限與例外處理做實。</strong></p>
+<p>不過，本體論也不是保證正確的魔法。供應商資料過期、認證狀態沒有同步，或規則漏掉特殊合約時，系統仍可能產出錯誤建議。<strong>更完整的關聯圖提高了表達能力，也增加維護責任</strong>：誰負責更新、誰能修正，以及錯誤如何被發現，都必須事先約定。</p>
+<h2 id="sec-2">開放權重能買回什麼？</h2>
+<p>模型權重可以理解為模型訓練後儲存下來的大量數值參數；開放權重表示供應方讓符合條件的使用者取得這些參數，是否能商用、修改或再散布仍取決於授權。它和「開源」並不完全相同：<strong>能下載權重，不一定能取得全部訓練資料、程式或重現訓練的條件。</strong></p>
+<p>2026 年 12 月，Palantir 與模型公司 Thinking Machines Lab 宣布合作：將 Inkling 開放權重模型和 Tinker 微調平台接入 Palantir 企業環境。微調是用特定資料繼續調整既有模型，讓它更適合某些任務；依<a href="https://markets.financialcontent.com/lightport.lightport5/article/bizwire-2026-12-10-palantir-and-thinking-machines-lab-partner-to-enable-commercial-customers-to-train-and-own-their-ai-models" target="_blank" rel="noopener noreferrer">雙方聯合公告</a>，客戶可使用企業決策紀錄建立訓練資料，並擁有微調後的權重及底層資料。</p>
+<p>這個安排讓企業有機會把特定領域的經驗留在可掌握的模型資產中，而不是每次都把相同背景重新交給外部服務。但資料可用於訓練並不等於應該直接使用：歷史決策可能含有錯誤、偏見或個資；過去的人工判斷也可能已不符合新法規。</p>
+<aside class="note"><p>重點：模型把慣例學得更快，也可能把舊問題複製得更快。</p></aside>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/section-finetune-9x16.webp"><img src="images/section-finetune-16x9.webp" alt="歷史決策紀錄微調雙面刃概念圖" width="1672" height="941" loading="lazy" style="--ar-d:1672/941;--ar-m:941/1672" tabindex="0" role="button" aria-label="放大圖片：歷史決策紀錄微調雙面刃概念圖"></picture><figcaption>圖：歷史紀錄經過微調透鏡時，會同時放大經驗與既有誤差。</figcaption></figure>
+<p>Karp 說合作模型經後訓練已達到甚至超越前沿模型水準（訪談 <a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=868s" target="_blank" rel="noopener noreferrer">14:28</a>）；這是他的單方宣稱，尚未見公開、可重現的比較基準與條件。<strong>企業該看的是自己的任務</strong>：例如在相同資料、權限和成本下，模型能否辨認不合格的替代零件，以及錯誤建議有多少會通過人工審查。</p>
+<p>Karp 也推測 AI 模型公司 Anthropic 相信由單一模型公司主導的世界（訪談 <a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=615s" target="_blank" rel="noopener noreferrer">10:15</a>）；這是他對另一家公司動機的解讀，不是已證實的立場。他同時表示 Palantir 持續與 Anthropic 及 OpenAI 等封閉模型供應商合作（<a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=565s" target="_blank" rel="noopener noreferrer">09:25</a>）。從產品策略看，支持開放權重與使用封閉模型可以並存：不同任務可能需要不同能力，但供應商之間也在爭奪企業最重要的介面。</p>
+<h2 id="sec-3">主權與控制權：不是下載權重就結束</h2>
+<p>Karp 在大會上把企業主權說成從運算資源到執行的整套掌握能力，並把保住企業資料、業務邏輯與決策權放在一起（<a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=187s" target="_blank" rel="noopener noreferrer">03:07</a>）。這個說法有啟發，但不必接受「完全自主」與「完全受制」的二選一。實務上，<strong>不同組合會把控制權和維運責任分配給不同的人。</strong></p>
+<div class="table-scroll wide" tabindex="0" role="region" aria-label="表格（可左右捲動）"><table><thead><tr><th scope="col">比較面向</th><th scope="col">開放權重模型自行部署</th><th scope="col">企業微調加平台部署</th><th scope="col">閉源模型 API</th></tr></thead><tbody><tr><td class="k" data-label="比較面向">權重</td><td data-label="開放權重模型自行部署">可依授權取得並自行保管；基礎模型授權仍設限</td><td data-label="企業微調加平台部署">微調後權重是否歸客戶、能否匯出，依合約；上述合作公告承諾客戶擁有</td><td data-label="閉源模型 API">通常無法取得模型權重，依供應商提供的介面使用</td></tr><tr><td class="k" data-label="比較面向">資料</td><td data-label="開放權重模型自行部署">可在自管環境處理，安全與維護由企業負責</td><td data-label="企業微調加平台部署">資料位置、訓練用途與保留期間依平台設定及合約</td><td data-label="閉源模型 API">輸入與輸出的處理、留存與訓練用途依服務條款及設定</td></tr><tr><td class="k" data-label="比較面向">稽核</td><td data-label="開放權重模型自行部署">可自行設計紀錄與檢查，需具備人力及工具</td><td data-label="企業微調加平台部署">可運用平台提供的權限和紀錄，但可見範圍依產品與契約</td><td data-label="閉源模型 API">可取得的紀錄與內部運作透明度受服務商限制</td></tr><tr><td class="k" data-label="比較面向">退出成本</td><td data-label="開放權重模型自行部署">須搬移算力、工具與維運能力，仍可能依賴基礎模型授權</td><td data-label="企業微調加平台部署">除權重外，還要搬資料結構、流程、權限與平台整合</td><td data-label="閉源模型 API">可能須改寫介接、重新測試提示與流程，並處理模型行為差異</td></tr></tbody></table></div>
+<p>（API 是應用程式呼叫外部服務的介面。）表格列的只是常見取捨，實際控制權仍要看具體契約、技術設計與部署環境。<strong>擁有權重可以減少某一種依賴，卻不會自動帶走運算資源、訓練管線或平台上的企業語意。</strong>反過來，閉源服務也可能透過契約、資料隔離與可攜設計滿足某些任務的要求。</p>
+<p>波蘭是一個可觀察的政府案例。<a href="https://www.gov.pl/web/obrona-narodowa/wojsko-polskie-siega-po-nowoczesne-i-sprawdzone-technologie-wykorzystujace-sztuczna-inteligencje" target="_blank" rel="noopener noreferrer">波蘭國防部公告</a>說明採購 Palantir 的軍事決策系統，並強調波軍掌握伺服器、金鑰與資料。Karp 在訪談中另稱公司正大舉投資波蘭（<a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=88s" target="_blank" rel="noopener noreferrer">01:28</a>）；但公告講的是波蘭政府向 Palantir 採購，不是 Palantir 投資波蘭，兩者不能混為一談。就算資料和金鑰握在自己手上，更新、維修及替換供應商的條件也還得另外看清楚。</p>
+<h2 id="sec-4">系統決策流程：先決定錯誤的代價</h2>
+<p>一項企業 AI 專案可以從小而明確的任務開始，例如辨認可能缺料的訂單，而不是先承諾重建整間公司。以下是本文依兩場談話與產品架構整理的決策鏈；它不是 Palantir 公布的標準作業程序。</p>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-decision-flow-zh-mobile.svg"><img src="images/fig-decision-flow-zh.svg" alt="企業 AI 導入決策鏈" width="1200" height="675" loading="lazy" style="--ar-d:1200/675;--ar-m:720/1280" tabindex="0" role="button" aria-label="放大圖片：企業 AI 導入決策鏈"></picture><figcaption>圖：從業務任務到人工把關的企業 AI 導入決策鏈（依導讀正文整理）。</figcaption></figure>
+<p><strong>先界定哪些結果只能供參考，哪些動作需要授權。</strong>例如模型可以列出可能缺料的訂單與證據，採購人員確認供應商狀態後才提出變更；涉及高額支出時，再由有權主管核准。若建議出錯，紀錄應能回答使用了哪些資料、模型提出什麼、誰批准了行動。<strong>人工審核並不代表人一定會發現錯誤</strong>，因此還要量測漏看率、審核負荷與申訴或回復機制。</p>
+<p><strong>衡量收益也不能只看模型回答速度。</strong>比較基準應包括原本的處理時間、誤報帶來的人工成本、漏報造成的損失，以及資料整理和持續維護的費用。Karp 將價值描述為客戶創造的收益高於所付成本（訪談 <a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=305s" target="_blank" rel="noopener noreferrer">05:05</a>）；這是合理的採購問題，但是否成立仍取決於具體部署。</p>
+<h2 id="sec-5">開放、監管與國家競爭的張力</h2>
+<p>Karp 擔心限制過度會削弱開放權重生態，也同意某些軍事技術需要出口限制（訪談 <a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=746s" target="_blank" rel="noopener noreferrer">12:26</a>）。他沒有主張所有模型都應無條件流通；在他看來，模型、用途及技術環境要分開看。這同時是安全與市場競爭的問題：限制太寬，合法使用者可能失去選擇；限制太窄，具有危害性的能力也可能更容易被取得。</p>
+<p>訪談主持人在 <a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=325s" target="_blank" rel="noopener noreferrer">05:25</a> 談到 TRACE Act（美國一項針對高風險 AI 模型與駭客工具流通的法案提案）時，將它描述為 Microsoft 主導、要求所有使用開源模型的企業揭露模型來源；實際上，<a href="https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools" target="_blank" rel="noopener noreferrer">兩黨議員提出的法案</a>針對特定外國對手相關的高風險模型及工具，由平台登記上傳或下載者，而 <a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank" rel="noopener noreferrer">Microsoft 的雲端客戶身分查核倡議</a>是另一項行動，本文查閱的資料未顯示該公司主導法案。<strong>這仍是提案，不能當成已生效的普遍規定。</strong></p>
+<p>Karp 把企業主權與美國競爭力緊密相連，也表明 Palantir 的西方國防立場。<strong>企業客戶評估時，應把這些政治選擇和技術條件放在一起看</strong>：系統在哪些國家可用、誰能取得支援、出口或地緣政治變動會不會影響營運，都可能改變所謂的自主程度。</p>
+<h2 id="sec-6">保護長期願景，也集中公司權力</h2>
+<p>控制權問題最後回到 Palantir 自身。Karp 在訪談中主張，F 類股這種具特殊投票安排的股份，有助創辦人抵擋短期市場壓力，堅持長期決策（<a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=1117s" target="_blank" rel="noopener noreferrer">18:37</a>）。這種安排可能讓管理層有空間承擔短期不受歡迎的選擇，也會降低一般股東改變公司方向的能力。<strong>誰有權決定「長期」是什麼，同樣值得問。</strong></p>
+<p>Karp 又稱 Anthropic 抄襲 Palantir 的 F 類股設計（<a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=1160s" target="_blank" rel="noopener noreferrer">19:20</a>）。兩家公司確有特殊股權安排，但機制不同；Anthropic 的架構另包含由長期利益信託參與董事選任的設計，因此抄襲是 Karp 的個人說法，不能視為已證實的事實。<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm" target="_blank" rel="noopener noreferrer">Anthropic 申報文件</a>與<a href="https://www.anthropic.com/news/the-long-term-benefit-trust" target="_blank" rel="noopener noreferrer">信託說明</a>可供對照。</p>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-governance-zh-mobile.svg"><img src="images/fig-governance-zh.svg" alt="兩家公司長期控制權結構對照" width="1200" height="675" loading="lazy" style="--ar-d:1200/675;--ar-m:720/1280" tabindex="0" role="button" aria-label="放大圖片：兩家公司長期控制權結構對照"></picture><figcaption>圖：依公開申報文件整理之 Palantir 與 Anthropic 控制權結構對照。</figcaption></figure>
+<p>Karp 在訪談開頭所說的「銀行裡有 100 億美元」也要讀準：依 <a href="https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm" target="_blank" rel="noopener noreferrer">Palantir 2026 年第三季申報</a>，截至 9 月底，現金及約當現金約 36.19 億美元，美國公債約 67.57 億美元，合計約 104 億美元；這不是全數都放在銀行的現金。這筆錢給了公司投資與承擔風險的空間，至於怎麼用，要看之後的選擇。</p>
+<h2 id="sec-7">結論：先把換手的能力留下來</h2>
+<p>兩場談話最值得帶回會議室的是一串問題，用不著先押注哪個模型會贏：企業能否取回資料與微調成果？業務規則能否被理解、修改與搬遷？換掉模型或平台時，誰還能維持工作流程？人工是否真有足夠資訊和權限介入？</p>
+<p>Palantir 提供了一種把模型接進企業決策的方案，也有充分的商業理由讓客戶相信這一層很重要。</p>
+<aside class="note"><p>重點：接受問題的價值，不必等於預先接受某家供應商的答案。</p></aside>
+<p>對開頭的製造商而言，真正的進展是能更早發現短缺、讓有權的人根據可靠證據決定，並且<strong>在需要換工具時，仍知道自己的工廠如何運作。</strong></p>
+<div class="gh-ui" id="gh-top">
+<div class="gh-flt-anchor" id="f-arch"></div>
+<div class="gh-flt-anchor" id="f-sov"></div>
+<div class="gh-flt-anchor" id="f-gov"></div>
+<div class="gh-flt-anchor" id="f-eval"></div>
+<div class="gh-flt-anchor" id="f-terms"></div>
+<header class="gh-hero">
+<h3 class="gh-hero-title">架構與決策索引</h3>
+<p class="gh-lead">依兩支影片與查證帳本整理 14 項可重複查閱的架構觀點、採購檢核與術語邊界；預設收合，點開分類或標籤即可篩選。</p>
+<div class="gh-stats">
+<div class="gh-stat"><span class="gh-stat-num">14</span><span class="gh-stat-lbl">檢核項目</span></div>
+<div class="gh-stat"><span class="gh-stat-num">3</span><span class="gh-stat-lbl">核心面向</span></div>
+<div class="gh-stat"><span class="gh-stat-num">5</span><span class="gh-stat-lbl">篩選標籤</span></div>
+</div>
+<nav class="gh-nav" aria-label="索引快速跳轉"><a class="gh-pill" href="#sec-arch"><span>架構與語意層</span><span class="gh-pill-cnt">5</span></a><a class="gh-pill" href="#sec-proc"><span>主權、授權與退出</span><span class="gh-pill-cnt">5</span></a><a class="gh-pill" href="#sec-ops"><span>評測、治理與詞彙</span><span class="gh-pill-cnt">4</span></a></nav>
+<div class="gh-filter" aria-label="標籤快速篩選"><span class="gh-filter-lbl">快速篩選（純 CSS 零 JS，點選標籤過濾相符項目）：</span><div class="gh-chips"><a class="gh-chip gh-chip-all" href="#gh-top"><span>全部</span><span class="gh-chip-cnt">14</span></a><a class="gh-chip" href="#f-arch"><span>架構層</span><span class="gh-chip-cnt">5</span></a><a class="gh-chip" href="#f-sov"><span>主權與契約</span><span class="gh-chip-cnt">5</span></a><a class="gh-chip" href="#f-gov"><span>治理與風險</span><span class="gh-chip-cnt">4</span></a><a class="gh-chip" href="#f-eval"><span>評測與落地</span><span class="gh-chip-cnt">4</span></a><a class="gh-chip" href="#f-terms"><span>Palantir 詞彙</span><span class="gh-chip-cnt">4</span></a></div></div>
+</header>
+<div class="gh-fbar"><span class="gh-fmsg gh-fmsg-arch">目前篩選：<strong>架構層</strong>（點開下方保留的分類檢視）</span><span class="gh-fmsg gh-fmsg-sov">目前篩選：<strong>主權與契約</strong>（點開下方保留的分類檢視）</span><span class="gh-fmsg gh-fmsg-gov">目前篩選：<strong>治理與風險</strong>（點開下方保留的分類檢視）</span><span class="gh-fmsg gh-fmsg-eval">目前篩選：<strong>評測與落地</strong>（點開下方保留的分類檢視）</span><span class="gh-fmsg gh-fmsg-terms">目前篩選：<strong>Palantir 詞彙</strong>（點開下方保留的分類檢視）</span><a class="gh-fclear" href="#gh-top">清除篩選</a></div>
+
+<details class="gh-section t-arch t-terms t-eval" id="sec-arch">
+<summary class="gh-section-head"><div class="gh-sec-main"><span class="gh-sec-title">架構與語意層（Model + Ontology）</span><span class="gh-sec-sub">區分模型能力、語意物件層、應用平台與現場工程角色</span></div><span class="gh-sec-badge">5 項</span></summary>
+<div class="gh-subs">
+<details class="gh-sub t-arch t-terms"><summary class="gh-sub-head"><span class="gh-sub-title">Ontology 與平台元件</span><span class="gh-sub-cnt">3 項</span></summary>
+<div class="gh-grid">
+<article class="gh-card t-arch t-terms"><span class="gh-card-title">Ontology（本體論／語意與執行中樞）</span><p class="gh-card-desc">Palantir 用來把企業物件、關聯、權限與可執行動作綁在一起的中樞層；不只是資料字典，而是讓模型輸出能對應到真實核准規則與責任邊界。</p></article>
+<article class="gh-card t-arch t-terms"><span class="gh-card-title">Foundry vs. AIP</span><p class="gh-card-desc">Foundry 負責整合資料與建置營運應用；AIP 則把傳統 ML 與大型語言模型接入這些工作流程。兩者分工不同，導入時須分別盤點介面與鎖定風險。</p></article>
+<article class="gh-card t-arch t-terms"><span class="gh-card-title">FDE（前線部署工程師）</span><p class="gh-card-desc">派駐客戶現場理解業務、修改系統與處理例外的工程角色。價值在於縮短「模型展示」到「日常運作」的落差，但也帶來顧問人力成本與知識移轉課題。</p></article>
+</div></details>
+<details class="gh-sub t-arch t-eval"><summary class="gh-sub-head"><span class="gh-sub-title">模型與訓練管線</span><span class="gh-sub-cnt">2 項</span></summary>
+<div class="gh-grid">
+<article class="gh-card t-arch t-eval"><span class="gh-card-title">開放權重 ≠ 完整開源</span><p class="gh-card-desc">取得模型參數（權重）可支援自架與微調，但不代表訓練資料、前處理程式與商業授權完全開放。採購前須逐條核對模型授權條款。</p></article>
+<article class="gh-card t-arch t-eval"><span class="gh-card-title">決策軌跡用於後訓練的雙面刃</span><p class="gh-card-desc">以企業歷史紀錄微調開放權重模型（如 Inkling + Tinker 整合），能讓模型貼近內部流程；但若未先清理過時法規或錯誤判斷，模型會加速複製舊偏誤。</p></article>
+</div></details>
+</div>
+<div class="gh-back-wrap"><a class="gh-back" href="#gh-top">回到索引頂端</a></div>
+</details>
+
+<details class="gh-section t-sov t-gov" id="sec-proc">
+<summary class="gh-section-head"><div class="gh-sec-main"><span class="gh-sec-title">主權、授權與退出檢查清單</span><span class="gh-sec-sub">確認權重、金鑰、基礎設施與合約條款誰掌握</span></div><span class="gh-sec-badge">5 項</span></summary>
+<div class="gh-subs">
+<details class="gh-sub t-sov"><summary class="gh-sub-head"><span class="gh-sub-title">資產與基礎設施控制權</span><span class="gh-sub-cnt">3 項</span></summary>
+<div class="gh-grid">
+<article class="gh-card t-sov"><span class="gh-card-title">1. 微調權重與底層資料所有權</span><p class="gh-card-desc">確認合約是否明定客戶擁有微調後權重、訓練資料集與系統狀態，且允許以標準格式匯出，而非只能在單一供應商平台內使用。</p></article>
+<article class="gh-card t-sov"><span class="gh-card-title">2. 伺服器與加密金鑰主權（如波蘭案例）</span><p class="gh-card-desc">如波蘭國防部採購合約強調伺服器與金鑰由波軍自管、供應商無遠端存取權。企業也應確認金鑰管理（KMS）與日誌存取是否獨立於廠商之外。</p></article>
+<article class="gh-card t-sov"><span class="gh-card-title">3. 算力與執行環境可攜性</span><p class="gh-card-desc">即使擁有權重，若無對應推論算力與編排管線仍無法搬遷。評估切換雲端或地端部署時，需重寫多少整合程式碼。</p></article>
+</div></details>
+<details class="gh-sub t-sov t-gov"><summary class="gh-sub-head"><span class="gh-sub-title">外部法規與切換門檻</span><span class="gh-sub-cnt">2 項</span></summary>
+<div class="gh-grid">
+<article class="gh-card t-sov t-gov"><span class="gh-card-title">4. 分發管制與 KYC 合規風險</span><p class="gh-card-desc">TRACE Act（H.R. 11301）等法案若推進，可能要求特定高風險模型上下載實施身分登記。依賴外部模型倉庫的團隊需預留供應鏈替代方案。</p></article>
+<article class="gh-card t-sov t-gov"><span class="gh-card-title">5. 平台鎖定 vs. 多模型路由</span><p class="gh-card-desc">同時接入開放權重與閉源模型時，應把業務規則與稽核邏輯保留在可轉移的介面層，避免從「依賴單一模型」變成「依賴單一整合平台」。</p></article>
+</div></details>
+</div>
+<div class="gh-back-wrap"><a class="gh-back" href="#gh-top">回到索引頂端</a></div>
+</details>
+
+<details class="gh-section t-gov t-eval t-terms" id="sec-ops">
+<summary class="gh-section-head"><div class="gh-sec-main"><span class="gh-sec-title">評測、治理與詞彙邊界</span><span class="gh-sec-sub">回歸真實任務指標，並分辨公司敘事與獨立事實</span></div><span class="gh-sec-badge">4 項</span></summary>
+<div class="gh-subs">
+<details class="gh-sub t-eval"><summary class="gh-sub-head"><span class="gh-sub-title">實戰評測指標</span><span class="gh-sub-cnt">2 項</span></summary>
+<div class="gh-grid">
+<article class="gh-card t-eval"><span class="gh-card-title">任務成功率與錯誤代價</span><p class="gh-card-desc">不以公開排行榜分數代替上線驗收；應針對具體場景量測準確率、誤判造成的停線或合規成本，以及單次決策的延遲。</p></article>
+<article class="gh-card t-eval"><span class="gh-card-title">人工接手與稽核追蹤</span><p class="gh-card-desc">設定自動化建議觸發人工審核的門檻，並確保每次模型呼叫、依據的物件版本與核准人員皆可追溯。</p></article>
+</div></details>
+<details class="gh-sub t-gov t-terms"><summary class="gh-sub-head"><span class="gh-sub-title">治理結構與事實邊界</span><span class="gh-sub-cnt">2 項</span></summary>
+<div class="gh-grid">
+<article class="gh-card t-gov t-terms"><span class="gh-card-title">Class F 股與雙重控制權</span><p class="gh-card-desc">Palantir 與 Anthropic 皆設 Class F 股以保護創辦人長期路線，但投票權計算與董事會信託機制（如 LTBT）並不相同，亦不代表單純複製關係。</p></article>
+<article class="gh-card t-gov"><span class="gh-card-title">單方宣稱清單（待獨立驗證）</span><p class="gh-card-desc">「微調模型超越前沿」、「Anthropic 欲單一模型通吃」與「所有人都想抄襲 Palantir 架構」均屬 Karp 個人敘事或推斷，閱讀時宜與公開財報及技術文件區隔。</p></article>
+</div></details>
+</div>
+<div class="gh-back-wrap"><a class="gh-back" href="#gh-top">回到索引頂端</a></div>
+</details>
+<p class="gh-foot">純 CSS 零 JS 篩選與兩層手風琴索引・支援桌機／手機直屏與深色模式</p>
+</div>
+<h2 id="sec-8">製作說明</h2>
+<p>本導讀由 AI 完成，非人類分析，未經人工逐句校稿；Codex 統籌撰稿，AGY、Codex 與 Claude Sonnet 參與研究查證，Claude Opus 參與字幕審查。兩支影片的機器字幕與譯文未對照原音，可能有誤。</p>
+<p><a href="translation-interview.html">訪談譯文</a>｜<a href="player-interview.html">訪談播放器</a>｜<a href="translation-aipcon12.html">大會譯文</a>｜<a href="player-aipcon12.html">大會播放器</a></p>
+<h2 id="sec-9">來源清單</h2>
+<ul class="sources"><li><a href="https://www.youtube.com/watch?v=NJuVfCYdADc" target="_blank" rel="noopener noreferrer">Deirdre Bosa：Palantir&#x27;s Alex Karp on Anthropic’s “One Model to Rule Everything” &amp; Why He&#x27;s Backing Open Source</a>，2026-12-11。</li><li><a href="https://www.youtube.com/watch?v=NOeI8IakioU" target="_blank" rel="noopener noreferrer">Palantir：Palantir CEO Alex Karp Opening Remarks | AIPCon 12</a>，2026-12-10。</li><li><a href="https://www.palantir.com/docs/foundry/architecture-center/ontology-system" target="_blank" rel="noopener noreferrer">Palantir：The Ontology system</a>，架構文件。</li><li><a href="https://markets.financialcontent.com/lightport.lightport5/article/bizwire-2026-12-10-palantir-and-thinking-machines-lab-partner-to-enable-commercial-customers-to-train-and-own-their-ai-models" target="_blank" rel="noopener noreferrer">Palantir 與 Thinking Machines Lab：合作聯合公告</a>，2026-12-10。</li><li><a href="https://www.gov.pl/web/obrona-narodowa/wojsko-polskie-siega-po-nowoczesne-i-sprawdzone-technologie-wykorzystujace-sztuczna-inteligencje" target="_blank" rel="noopener noreferrer">波蘭國防部：採用人工智慧軍事技術公告</a>，2026-11-27。</li><li><a href="https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools" target="_blank" rel="noopener noreferrer">美國眾議員 Gottheimer：TRACE Act 提案公告</a>，2026-12-09；<a href="https://d12t4t5x3vyizu.cloudfront.net/gottheimer.house.gov/uploads/2026/12/TRACE_Act_xml.pdf" target="_blank" rel="noopener noreferrer">法案草案</a>。</li><li><a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank" rel="noopener noreferrer">Microsoft：AI safety can’t wait</a>，2026-12-08。</li><li><a href="https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm" target="_blank" rel="noopener noreferrer">Palantir：2026 年第三季 Form 10-Q</a>。</li><li><a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm" target="_blank" rel="noopener noreferrer">Anthropic：S-1/A 申報文件</a>；<a href="https://www.anthropic.com/news/the-long-term-benefit-trust" target="_blank" rel="noopener noreferrer">The Long-Term Benefit Trust</a>。</li></ul>
+</article></main>
+<footer>
+<p>本導讀由 AI 模型完成（Codex 主控撰稿、Claude Sonnet 審稿、Claude Opus 總編潤稿），不是人類分析，未經人工逐句校稿。</p>
+<p>附屬頁面：<a href="translation-interview.html">專訪譯文</a>｜<a href="player-interview.html">專訪播放器</a>｜<a href="translation-aipcon12.html">AIPCon 12 譯文</a>｜<a href="player-aipcon12.html">AIPCon 12 播放器</a></p>
+</footer>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視"><button type="button" aria-label="關閉放大檢視">關閉（Esc）</button></div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'), big=box.querySelector('img')||box.appendChild(document.createElement('img')), btn=box.querySelector('button'), last=null;
+  function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;box.classList.add('is-open');btn.focus();}
+  function close(){box.classList.remove('is-open');big.removeAttribute('src');if(last){last.focus();}}
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click',function(){open(img);});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img);}});
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target===btn){close();}});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('is-open'))return;
+    if(e.key==='Escape'){close();}
+    if(e.key==='Tab'){e.preventDefault();btn.focus();}
+  });
+})();
+</script>
+</body>
+</html>

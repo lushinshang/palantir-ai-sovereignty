@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f7b6c%27/%3E%3Cpath d=%27M12 46 26 30l8 8 18-22%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>Alex Karp 外媒專訪：Anthropic、開放權重模型與企業 AI 主權（非官方繁中譯文）</title>
+<meta name="description" content="原片發布日期：2026-12-11｜本譯文由 AI 模型翻譯與審查，未經人工校稿與原音複核">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Alex Karp 外媒專訪：Anthropic、開放權重模型與企業 AI 主權（非官方繁中譯文）">
+<meta property="og:description" content="原片發布日期：2026-12-11｜本譯文由 AI 模型翻譯與審查，未經人工校稿與原音複核">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Alex Karp 外媒專訪：Anthropic、開放權重模型與企業 AI 主權（非官方繁中譯文）">
+<meta name="twitter:description" content="原片發布日期：2026-12-11｜本譯文由 AI 模型翻譯與審查，未經人工校稿與原音複核">
+<meta property="og:url" content="https://lushinshang.github.io/palantir-ai-sovereignty/translation-zh.html">
+<style>
+:root{
+  --bg:#f9f7f4; --surface:#fffdf9; --ink:#1a1a1a; --muted:#5f5b54; --line:#e4dfd6;
+  --accent:#0f7b6c; --accent-ink:#0b5c51; --note:#f0ebe1; --code:#ece6d8; --link:#1f5f99;
+  --card:#fff6e8; --card-line:#e8c99a; --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1b1a18; --surface:#26241f; --ink:#ece8de; --muted:#aaa497; --line:#3a3730;
+    --accent:#4fc1ad; --accent-ink:#7fd6c6; --note:#2f2c25; --code:#33302a; --link:#8fbde8;
+    --card:#2d2820; --card-line:#5b4a30; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;z-index:300}
+.skip:focus{left:8px;top:8px}
+nav.toc{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1120px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;-webkit-overflow-scrolling:touch;min-height:52px;align-items:center}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:inline-block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;min-height:36px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--note);color:var(--ink)}
+a{color:var(--link);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--accent-ink);font-weight:700;letter-spacing:0;font-size:14px}
+h1{margin:0 auto 14px;max-width:820px;font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.3;text-wrap:balance}
+.byline{margin:0 0 6px;color:var(--muted);font-size:14px}
+.video-link{margin:0 0 28px;font-size:14px}
+figure{margin:32px 0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:var(--ar-d,16/9);object-fit:contain;border-radius:12px;
+  box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in}
+@media (max-width:640px){figure picture img{aspect-ratio:var(--ar-m,9/16)}}
+@media (max-width:640px){figure.hero-figure picture img{max-width:300px;margin:0 auto}}
+figure.hero-figure{max-width:720px;margin-left:auto;margin-right:auto}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p.figcap{margin:-18px auto 1.4em;text-align:center;font-size:14px;color:var(--muted)}
+figcaption{margin:10px auto 0;max-width:720px;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
+article{max-width:720px;margin:0 auto}
+article figure.section-figure{margin-left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px))}
+h2{margin:56px 0 12px;font-size:1.55rem;line-height:1.4;scroll-margin-top:72px;text-wrap:balance;
+  border-left:5px solid var(--accent);padding-left:14px;margin-left:-19px}
+h3{margin:36px 0 8px;font-size:1.2rem;line-height:1.45}
+p{margin:0 0 1.1em}
+ul,ol{margin:0 0 1.2em;padding-left:1.4em}
+li{margin:.35em 0}
+strong{font-weight:700}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+section.summary-card{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:6px 22px 10px;margin:24px 0 8px;box-shadow:var(--shadow)}
+section.summary-card h2{margin:14px 0 8px;font-size:1.2rem;border-left:0;padding-left:0;margin-left:0}
+section.summary-card p{margin:0 0 .8em;font-size:16.5px}
+ol.takeaways{padding-left:1.6em}
+ol.takeaways li{margin:.8em 0;padding-left:.2em}
+ol.takeaways li::marker{color:var(--accent-ink);font-weight:700}
+ul.sources li{overflow-wrap:anywhere}
+aside.note{background:var(--note);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;color:var(--ink)}
+aside.note p,aside.note ul{margin:0 0 .6em}
+aside.note ul{padding-left:1.3em}
+figure.diagram{margin:28px 0}
+.mermaid-scroll{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;-webkit-overflow-scrolling:touch}
+.mermaid-scroll pre{margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}
+.mermaid-scroll svg{display:block;margin:0 auto;height:auto;max-width:100%}
+.table-scroll{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.55}
+.table-scroll th,.table-scroll td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table-scroll th{background:var(--note);font-weight:700}
+.table-scroll tr:last-child td{border-bottom:0}
+.table-scroll td.k{font-weight:600;white-space:nowrap}
+.table-scroll td.nw{white-space:nowrap}
+.table-scroll.wide{margin-left:50%;transform:translateX(-50%);width:min(1040px,calc(100vw - 32px))}
+@media (max-width:640px){.table-scroll.wide{margin-left:0;transform:none;width:auto}}
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table{min-width:0}
+  .table-scroll thead{position:absolute;left:-9999px}
+  .table-scroll tr,.table-scroll td{display:block}
+  .table-scroll tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .table-scroll tr:last-child{border-bottom:0}
+  .table-scroll td{padding:2px 0;border:0}
+  .table-scroll td.k{color:var(--accent-ink);white-space:normal}
+  .table-scroll td.nw{white-space:normal}
+  .table-scroll td::before{content:attr(data-label) "：";font-weight:700;color:var(--muted);font-size:13px}
+}
+
+p.lede{margin:0 auto 10px;max-width:760px;color:var(--muted);font-size:16px;line-height:1.65}
+footer{max-width:720px;margin:64px auto 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,18,14,.9);align-items:center;justify-content:center;padding:24px}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+.lightbox button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;
+  background:#fff;color:#222;font-size:15px;cursor:pointer}
+@media (max-width:760px){
+  h2{margin-left:0;border-left:0;padding-left:0;border-top:3px solid var(--accent);padding-top:10px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page{padding:0 16px 64px}
+  header.hero{padding-top:36px}
+  h2{font-size:1.35rem}
+  section.summary-card{padding:4px 16px 8px}
+}
+</style>
+<style data-theme>
+/* theme: custom */
+:root{--bg:#faf9f5;--surface:#f5f0e8;--ink:#141413;--muted:#6c6a64;--line:#e6dfd8;--accent:#cc785c;--accent-ink:#984b33;--note:#f5f0e8;--code:#ece6d8;--link:#984b33;--card:#ffffff;--card-line:#ebe6df;--shadow:0 6px 24px rgba(40,30,10,.08);--th-signal:var(--accent);--th-on-accent:#111111;}
+@media (prefers-color-scheme: dark){:root{--bg:#181715;--surface:#1f1e1b;--ink:#faf9f5;--muted:#a09d96;--line:#383530;--accent:#d9896e;--accent-ink:#d9896e;--note:#252320;--code:#33302a;--link:#d9896e;--card:#252320;--card-line:#383530;--shadow:0 6px 24px rgba(0,0,0,.35);--th-signal:var(--accent);--th-on-accent:#111111;}}
+.skip{color:var(--th-on-accent)}
+h1{word-break:keep-all;overflow-wrap:anywhere;}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav class="toc" aria-label="章節導覽"><ul><li><a href="#sec-1" title="全文">全文</a></li></ul></nav>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">全文譯本（非官方）</p>
+<h1>Alex Karp 外媒專訪：Anthropic、開放權重模型與企業 AI 主權（非官方繁中譯文）</h1>
+<p class="lede">原片發布日期：2026-12-11｜本譯文由 AI 模型翻譯與審查，未經人工校稿與原音複核</p>
+<p class="byline">譯本整理：2026-12-12</p>
+</header>
+<main id="main"><article>
+<aside class="note"><p>本譯文為非官方繁體中文翻譯，由 AGY、Claude Sonnet 與 Claude Opus 協作完成，未經人工逐句校稿，僅供研究與對照閱讀。如有出入，請以原片為準。</p></aside>
+<ul><li>原影片連結：<a href="https://www.youtube.com/watch?v=NJuVfCYdADc" target="_blank" rel="noopener noreferrer">YouTube 原片</a></li><li>雙語同步播放器：<a href="player-interview.html">player-interview.html</a></li><li>返回導讀主文：<a href="index.html">整合深度導讀</a></li></ul>
+<hr>
+<h2 id="sec-1">全文</h2>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=0s" target="_blank" rel="noopener noreferrer">00:00</a> 如果你想把夢想交到資本市場那些人手上，他們早上醒來，只花 5 分鐘想一下你的事，回家路上也許還吸一口古柯鹼，然後再趕去他們在加勒比海的家。你真是瘋了……我們先從今天市場上發生的事談起吧。市場對 AI 交易有許多不安情緒，對所謂的「Nvidia 銀行」也充滿不確定性，它一直以來其實算是在為許多新創公司、新興雲端業者，以及 AI 交易的某些部分兜底。我剛才聽到你說，也許你們可以運用自己的聲譽和資本來投入建設。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=36s" target="_blank" rel="noopener noreferrer">00:36</a> 你知道的，我們一直以來在這個產業的廣泛領域裡都是市場開創者，從國防科技到實戰國防平台，接著我們跨入企業軟體，然後一路往應用層向上發展，而且就我所知，我們擁有全世界最好的財務表現。銀行裡還有 100 億美元現金，但我們最主要的價值在於定義市場，也就是實際導入到底意味著什麼、你用什麼通用模型、應用層是什麼、該怎麼</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=67s" target="_blank" rel="noopener noreferrer">01:07</a> 安裝部署、怎麼取得分佈外資料，以及前線部署工程師（FDE）的角色是什麼，這不只是為了 我們自己；我的意思是，就像你在市場上看到的，每個人都只是照抄，大概根本沒搞懂我們在做什麼，所以我們要做的是運用我們的聲譽，當然我們現在是一家龐大且有價值的公司，這感覺有點奇妙，因為這是我和共同創辦人們一起起步，一路走了很遠才到這裡。我其實不太會那樣想，但舉個中立的例子來說，我們現在大舉投資波蘭，因為我們身為一家公司，在乎的是強化西方世界的實力。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=97s" target="_blank" rel="noopener noreferrer">01:37</a> 要在法國和德國輕鬆做事其實根本不可能，而我相當在乎這兩個文化。所以，我們正在採取積極行動。但這就像是在開創市場，讓大家知道你依然可以投資歐洲，而這能幫助歐洲。在市場出現這種動盪時，這個例子的規模大概遠遠小於美國 GDP。我們正開始和這裡的人展開非常、非常深入的合作，包括商業領域的企業 以及科技公司，來強化他們的地位，讓他們的模型進入實際分發與應用，</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=128s" target="_blank" rel="noopener noreferrer">02:08</a> 如果有必要，我們當然可以動用資本，但我們能投入的最主要資本，其實就是我們親自使用這個方案、證明這個更好，然後就會有很多人跟進。對，你說你們甚至可以動用資產負債表，具體來說會是什麼樣子？我們會看到像「Palantir 銀行」那樣的做法嗎？這是否意味著去幫助—— 我的意思是，我們確實想幫助新創公司，而有趣的是，我們現在正和 Thinking Machines Lab 合作。所以那其實不算是——真正的情況是，它是一家非常、非常大型的新創公司。這要看你說的「大」是什麼意思。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=158s" target="_blank" rel="noopener noreferrer">02:38</a> 我覺得這些公司全都有機會成為兆美元級企業。所以我認為它還處於初期階段，但相較於一般規模來說已經算大，只是在 AI 世界裡也許還不算大。但這些合作夥伴需要的是我們，我們能幫上忙的地方，就是站出來對市場說：嘿，我們有超越前沿水準的成果。你可以安全地做到這一點。你可以自己擁有權重，或是在這個生態系裡，再拿波蘭當例子來說。有趣的是，這些表現亮眼的新創公司裡，雖然不是全部，但有許多是由 Palantir 前員工創立的。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=189s" target="_blank" rel="noopener noreferrer">03:09</a> 所以我們非常了解他們。我們合作起來非常容易。我們清楚自己的優勢與劣勢，但我們尤其需要美國——當然我們希望這是全球性的，但現實是這場革命就發生在這裡。我們需要那些真正投入以價值為導向的模型開發工作的公司。也就是讓「模型加上本體論（Ontology）」這套體系強壯且健康，我們有很多方式可以幫忙，而且我們正處於非常有利的位置，所以我們會這麼做。而這也類似於 Nvidia 的做法，對吧？就是扶植整個生態系，而這對美國也有幫助。你覺得 Nvidia 在這個領域有多重要，還是你認為像 Palantir 等其他公司……</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=224s" target="_blank" rel="noopener noreferrer">03:44</a> 不不，我的意思是，Nvidia 就像——儘管我對我們的能力很自豪，而且在某些領域，像是軟體、運算層之上、本體論，沒錯，我們是市場開創者，但他們可是——我的意思是，這是一家市值數兆美元的公司，由一位在這個產業稱霸數十年的巨頭所領導。他們所扮演的角色是無可取代的。我希望他們能度過這個難關，他們也正在處理中，而且黃仁勳是一位極其強悍的領導者。所以我們再看看吧，但不，我們不是……我們知道，就是我們會在幫得上的地方幫忙。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=254s" target="_blank" rel="noopener noreferrer">04:14</a> 我覺得在現實中，你在這些事情上真正能幫上忙的地方，反而是資本並非決定性因素的環節。再舉歐洲當個無傷大雅的例子，問題在於他們砸了大把資金，但花錢的人以前從來沒做過這種事。所以資本就是資本，只要人們相信，資本自然就會出現。真正的問題是：人們相信嗎？一旦人們相信了，這台貪婪機器就會源源不絕地運轉。我是說，這最後會是整個美國的 GDP。你不需要資本。你需要讓人們相信。嗯，我指的是 AI 的實際導入。也就是不能把模型丟過去就不管了。你看，我公開地跟 Dario Amodei 和其他人保持非常好的關係。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=287s" target="_blank" rel="noopener noreferrer">04:47</a> 但那種做法有幾個缺陷。第一，大家非常擔心會失去自己的獨特優勢（alpha）；第二，老實說，那種拿個模型單向丟包過去、就假裝它能運作的做法，大家其實已經有點受夠了。所以，模型中屬於他們的那一塊——你拿來用一用、開發出一些可能還達不到實戰運作水準的東西——確實是個大市場。呃，是比較小的市場，但未來真正的市場是：你把東西拿來，讓它能實際運作，也就是創造真實價值。你付錢請來提供服務、軟體或訓練的人，拿到的報酬遠低於你所創造出的價值。這就是我們的模式。這就是我們的領域。真正的投資報酬率。我們來聊聊開源吧。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=319s" target="_blank" rel="noopener noreferrer">05:19</a> 因為現在感覺美國開源的未來有一點不太確定。我們開錄前我有跟你提到今天早上在華府提出的 TRACE 法案，它某種程度上施加了一些限制。這項法案由 Microsoft 主導，規定任何打算使用開源模型的公司都必須揭露模型來源，而且政府……你知道，我是說，嗯，你看，我們正在跟 Thinking Machines Lab 做這件事，我猜……你知道，我忙著處理各種細節，而且我們有一整個團隊在追蹤法案，很樂意請他們來幫你說明——雖然那樣你大概會沒半個觀眾，但你會學到很多，我跟他們聊過也學到很多。不過抱歉，讓我先說完，讓我先說完。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=356s" target="_blank" rel="noopener noreferrer">05:56</a> 但我認為你會發現，我們在這裡的合作能發揮很大的作用。我們在機密與商業應用場景中都看到，我們能取得前沿甚至超越前沿水準的價值，而終端使用者——用白話來說就是客戶——非常、非常滿意。而且我們會竭盡所能地支持，尤其是總部設在美國的開放權重模型供應商，就像你今天看到的，我們宣布了一項合作夥伴關係，我相當有信心這會成功。我認為這項法案真正針對的是：聽著，我們正處於與中國競爭的局勢中。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=389s" target="_blank" rel="noopener noreferrer">06:29</a> 我對中華文化有著極大的興趣。但我對中共（CCP）抱持懷疑態度。你可能知道，我應該是全球商界領袖中太極拳段位最高的人之一。我覺得這個文化非常迷人。我們處於全球競爭的局勢中，美國人關心的是我們正在做什麼來確保美國勝出，而且我認為這一點尤其在國會裡有廣泛的共識。你一直是開放權重模型的大力倡議者，因為你相信資料主權。那目前的狀況如何？你認為那些今年在開發者和企業界確實獲得大量採用的中國模型，</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=426s" target="_blank" rel="noopener noreferrer">07:06</a> 應該繼續被允許使用嗎？這些事情非常複雜，而且每個月都在變化。我認為我們真的必須從歐洲的做法中記取教訓，歐洲的情況其實很複雜。有些歐洲國家與俄羅斯接壤。他們知道自己必須生存下去。在大多數情況下，他們理所當然會買最好的產品。那就是我們。然後還有另一種不這麼做的歐洲。而如果你要禁止產品，我是說，我同樣贊成審視這些問題。我贊成國會去審查它們。我贊成由專業人士去查明它們的來源。但你必須非常小心。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=456s" target="_blank" rel="noopener noreferrer">07:36</a> 老實說，我認為這和開放權重與封閉權重的問題非常——可以說是同構的。如果你只有其中一種，你在發展和控制權兩方面都會遇到大問題。而且我們都知道歐洲那套做法行不通。所以，對於過度限制這件事，我們必須非常、非常謹慎。我們在美國的大多數合作夥伴都偏好美國的開放與封閉權重模型。如果效能相當，他們就會買美國模型。如果效能相當的話——但現在還沒有。好吧，那你知道嗎？我們有能力——嗯，其實我不確定那是不是真的。我是說，我們 在基準測試上確實如此，但我們關注的重點不是那種方式。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=490s" target="_blank" rel="noopener noreferrer">08:10</a> 好吧，但就算這樣。但首先，基準測試並不是關鍵所在。重點是在企業環境裡，它究竟只是在刷榜，還是真的在學習 並投入正式營運？而且如果你對模型進行後訓練，這場討論中被忽略的問題在於 坦白講，沒人有財務動機單純幫我們抬轎——你需要的是本體論。所以這些討論總是在談「裸模型」。沒錯，單看裸模型本身，中國的開放模型 也許比某某裸模型還好，但到目前為止，根本沒有人從中獲得價值。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=524s" target="_blank" rel="noopener noreferrer">08:44</a> 真正有價值的，是經過我們本體論處理的模型，並將它部署到擁有應用基礎架構、且有專業人員負責執行的環境中，價值就在那裡，這跟某個半假測試上的虛假分數完全是兩回事。對，但從採用率來看，你還是看到中國模型被廣泛採用，你說得對，部分原因是他們有完整的模型家族。他們持續在更新模型。他們也提供許多不同大小的版本。不過讓我回到 不，抱歉，我只是想再說一次，我覺得你老實說正掉進封閉模型供應商所設下的陷阱裡。當然會有採用率，但整個市場最終都會走向價值創造，而這靠的是模型加上本體論，這才是我們需要的。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=562s" target="_blank" rel="noopener noreferrer">09:22</a> 但那是具備智慧的開放模型。這就是今年市場一直在走向的方向。沒錯，這是真的。顯然我不會去唱衰對我們有利的事，但我想說，我們在各種環境中也和 Anthropic、OpenAI 合作，也就是「他們加上我們」。事實上，如果你去看他們拿出來炫耀的案例——這我也引以為傲——幾乎總是「他們加上我們」，這是有原因的，因為這樣才行得通。但我認為現在正出現一個根本的分歧，你說你和 Dario Amodei 是朋友且很敬重他，但你同時也擔心權力過於集中。Anthropic 在華府花了很多錢。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=594s" target="_blank" rel="noopener noreferrer">09:54</a> 聽著，首先 Dario Amodei 絕對是一位業界巨頭，我在這行已經 20 年了。我從沒見過有人能從原本大家根本不想搭理，一路成為主導者，而 Anthropic 現在正是封閉權重模型的主導者。這也是因為他極度聰明，而且如果你看看他與共同創辦人們所做的事，都非常有意思且極具成效。我們相信的世界，是一個經濟成功分散共享的世界。大致上憑直覺就能看出，他們相信的是一個由單一模型公司統治一切的世界。我們在 Palantir 不希望由單一模型來統治所有人。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=627s" target="_blank" rel="noopener noreferrer">10:27</a> 我們希望每個人都能擁有自己的主權技術堆疊。順帶一提，這種政治上的差異，就是一個運作正常的國家和一個不快樂的國家之間的差別。那這不就是你與 Anthropic 和 Dario Amodei 之間一個根本的分歧嗎？我們 還是儘管有這些分歧，你們依然有合作的空間？一直在合作啊，而且他是我非常喜歡交談的對象，不過我們在某些議題上確實意見不同，這當然啦，如果我們沒有分歧，那這甚至不會是一場有趣的 對話。感覺上華府似乎正朝著封閉那一側靠攏，但同時當我們看到 管控——你看，你在談華府，我在談我們正在打造的東西。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=661s" target="_blank" rel="noopener noreferrer">11:01</a> 我談的也是美國科技，就像你一樣；我想問的是，全世界究竟要建立在什麼基礎上，因為現在 當我們看到某種收緊、看到出口管制，我們甚至不打算——我只是真心地想知道你對此的立場是什麼。如果我們不把較不先進的晶片賣給中國，世界其他國家會轉而建立在中國的技術堆疊上，還是別的東西上？就像你剛才提到了歐洲。他們就是那樣做的。我非常了解歐洲，也非常了解美國。舉例來說，我認為歐洲應該做的是：你必須建立在美國那套真正行得通的技術堆疊上，並在它旁邊建構出你自己還沒有的那部分堆疊。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=695s" target="_blank" rel="noopener noreferrer">11:35</a> 而我們這個國家現在應該做的，是確保我們的創新領先中國目前的進展。這種在限制措施上非此即彼的二分法——當然，看我們的產品就知道，我們是自願地、主動地從未將產品賣給俄羅斯、中國或伊朗。所以顯然我們已經為自己設定了不逾越的標準。我敢跟你打賭，打很多次都行——你看，我們都知道美國企業界的一個現實。每個人都覺得我們瘋了。每個人都覺得你瘋了，然後他們就照抄 Palantir。所以我敢跟你賭一大筆錢，大家會開始模仿「我就是主權技術堆疊」這套，但他們根本不懂。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=730s" target="_blank" rel="noopener noreferrer">12:10</a> 「我有本體論」——但他們並沒有——還有我們正在自我設限這件事。這實際上就是接下來會發生的事。不過，進行限制對美國科技以及美國在全球技術堆疊中的地位有幫助嗎？我覺得你在用很籠統的詞彙談限制，跟我講具體一點。那我就講得非常具體——抱歉，你問的是籠統的問題，我就回答具體的那個，像是 像是我們的產品是戰爭武器，例如我們為西方的目標鎖定提供支援，顯然你得要完全沒有 起碼的常識，才會不懂那種東西不能出口；我們甚至連對某些盟友都不出口那項產品，</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=766s" target="_blank" rel="noopener noreferrer">12:46</a> 所以甚至還談不上敵對國家；那麼接下來問題就是技術堆疊的哪一部分、哪個模型，這是一個非常複雜的議題，因為 總是有一種傾向，會走上和歐洲一模一樣的路。看看歐洲的結果吧。舉例來說，我不想看到的是，我們正在使用開放權重模型，結果不知怎麼地，有人逕自把那些模型出口到敵對國家，卻要其他人替他負法律責任。這就像是在問，那什麼是模型？什麼是後訓練？模型內部發生了什麼事？</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=797s" target="_blank" rel="noopener noreferrer">13:17</a> 而且我們也必須非常小心。我的意思是，老天知道，我覺得我大概是科技界唯一真正的進步派。順帶一提，我認為更大的問題是這些龐大的財富將會如何分配。現在有一群人變得富可敵國，而美國民眾並不樂見出現五個兆元富豪，自己卻一毛錢都沒賺到。而且我認為這跟你的問題密切相關，因為如果美國民眾覺得自己也能參與分享這些財富，他們就會更願意承擔風險。但話雖如此，你對這些事情還是必須非常小心，因為它們往往會適得其反。我的意思是，當歐洲的領導人（不包括東歐邊境那些國家）做這些事時，他們其實真的相信自己在幫助科技圈。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=834s" target="_blank" rel="noopener noreferrer">13:54</a> 他們真的這麼相信。你指的是歐洲的法規監管嗎？嗯，不是，是事實上的監管——或者說不算監管——就是只要最好的產品不是在當地打造，他們就不買。而我們也是，一旦在這裡滾起雪球，你就必須非常小心。但我認為美國這裡更重要的問題是你一開始提到的，也就是我們是否能擁有一個包含開放權重模型的健全技術環境。現在你還看不出來，我們和 Thinking Machines Lab 的合作才剛起步。顯然這是一家很有價值的公司，我們都應該盡力支持，而且他們的模型價值非常高。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=868s" target="_blank" rel="noopener noreferrer">14:28</a> 這不是紙上談兵。我們測試過了。我們正在使用它們。我們正在對它們進行後訓練，而它們的表現已經達到甚至超越了前沿模型的水準。所以，讓我釐清一下。開源模型以及企業能夠取得這些模型，對美國在世界上的地位很重要。是這樣嗎？這至關重要。非常關鍵。所以，如果我們為國內自己的開發者和企業使用這些模型製造更多阻礙，你看，我得跟我們的——我是說我們的法案團隊——談談，他們會看這段對話。我們可以……我問你是因為你有這些……讓我……總之，我想說的重點是，我認為大家都同意這個問題的答案是肯定的。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=905s" target="_blank" rel="noopener noreferrer">15:05</a> 而且我可以告訴你，Palantir 會竭盡所能去保護並幫助像 Thinking Machines Lab 這樣的公司與國家。如果有必要，我們會與他們合作。我們會想辦法在資金上協助他們。當然，我們也會運用我們最有價值的籌碼——也就是我們的聲譽影響力，確保他們在西方獲得廣泛採用。華為的例子會讓你感到緊張嗎？就是中國能打造出更便宜產品這件事。我並不像你那樣專注於他們在做什麼。我專注的是 但你關注全球科技發展，而且你希望美國贏。這正是在某些情況下美國正在輸掉的典型例子。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=937s" target="_blank" rel="noopener noreferrer">15:37</a> 好，很棒。但你知道，贏得勝利的方式，舉例來說，在 Palantir，我們沒有——Palantir 裡面連一份關於別人在做什麼的 PowerPoint 都沒有。我們不在乎。我們真的不在乎。我們真正在乎的是，根據客戶實際採用的情況來看，我們的技術是不是世界上最好的。我完全不知道華為在做什麼。我知道自己在做什麼。而且我告訴你真正的關鍵在哪裡。我們的 AI 目標鎖定技術是否比任何對手都更優秀？我們需要什麼才能做到？我們能否招募並留住人才？有什麼東西在阻礙這件事嗎？</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=968s" target="_blank" rel="noopener noreferrer">16:08</a> 我們能否確保想參與其中的人有機會來到美國？這些才是決定勝負的問題。此外，這裡真正的問題不是華為，不是……我再說一次，我極度支持美國獲勝。而且我出門得帶大概 50 個保鑣，因為我幫助了烏克蘭，而歐洲卻沒有一個人願意承認這點。順帶一提，隨時帶著這麼多保鑣會嚴重壓縮你的私人生活以及各種其他事情。但重點在於，真正能帶來改變的是專注於實際有效的事情，而且 我們在美國必須非常小心的是，要確保不會因為各種聽起來很正當的理由，而出現一個統治一切的單一模型。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=1005s" target="_blank" rel="noopener noreferrer">16:45</a> 那對我們來說會是災難性的。而這將決定我們能否戰勝我們最主要的競爭對手——中國的中共（CCP）。不是指中華文化，而是那個代表它的政權。你說你很欣賞中華文化，對吧？你認為我們低估了他們的韌性、蠻力推進，以及他們的發展方式嗎？嗯，這個——我是說，在內家武術方面我某種程度上算是行家，給不知道的人說明一下，內家武術和相關功法是中華文化的偉大瑰寶之一，這背後有很多原因，包括高智商人才的儲備庫、願意努力工作的人力儲備庫，</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=1042s" target="_blank" rel="noopener noreferrer">17:22</a> 而且只要看看鄧小平、周恩來，這些都是巨人級的人物，現代中國距離鄧小平時代的精神脈絡其實並不遙遠，因此他們有能力駕馭最有趣且最有價值的人才。全世界只有兩個地方能以這種規模做到這件事。原本應該要有第三個，也就是歐洲，但很遺憾目前只有兩個。也許還有像以色列這樣的小國，但基本上現在就是我們和他們。我們的做法截然不同，我們必須非常專注於自己的做法。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=1074s" target="_blank" rel="noopener noreferrer">17:54</a> 對，所以千萬別低估他們。他們在資本主義上也同樣冷酷無情。我的意思是，我在 2010 年代曾花了一些時間 我其實不太同意，不，我並沒有低估中國。我不——我覺得說是資本主義有點……我認為它是——不，我認為那裡的政府其實是偽裝成資本主義的法西斯，但低估中華文化——它是世界上少數幾個古文明之一—— 以及低估他們組織人才攻克難題的能力，是非常愚蠢的。說實話，人們也出於毫無道理的原因低估了俄羅斯人。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=1107s" target="_blank" rel="noopener noreferrer">18:27</a> 好，最後幾分鐘，我們來聊聊你做進步派的事、從第一性原理思考的能力。你把 Palantir 打造成如今龐大企業的過程中，一直都採取與眾不同的做法。嗯，你把 F 類股（Class F shares），也就是 Palantir 的 F 類股，定位成某種保護長期願景、免受董事會干預的方式。確切來說，是免受市場干預。我說的干預，是指那些想法大多很傳統、會毀掉你公司的人，舉例來說，像是要求每個決定都必須基於接下來 6 個月會發生的事，而不是回歸第一性原理，</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=1142s" target="_blank" rel="noopener noreferrer">19:02</a> 去決定什麼對我們的合作夥伴最有利、我們能打造什麼產品，以及應該由誰來打造。當你看看 Nvidia 發生的事情，董事會能夠撤換執行長或 或做其他事，到了現在這算是缺陷還是特色？就目前的情況——你看，我們都經歷過，我們……我認為每個創業的人，我是說，Anthropic 抄了我們的 F 類股，老實說這說來話長，你也提過很多次，Palantir 這麼做，大家都覺得瘋了，而且 然後大家又照抄最好的做法。顯然目前在這個領域的公開市場上，最強的兩家公司是 Anthropic</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=1176s" target="_blank" rel="noopener noreferrer">19:36</a> 和 Palantir，我們兩家都有 F 類股，他們採用的就是我們設計的 F 類股結構。老實說，我既不怪玩家，也不怪遊戲規則。他們很聰明，完全照著我們的做法做。而每個有立場的人——這其實是我很欣賞 Anthropic 的另一點—— 它不是一家只看錢辦事的企業。他們在捍衛自己的價值觀。他們的價值觀是，你知道，我們在某些面向上意見不同；而如果你想經營一家 能捍衛自身價值觀的企業，在 Palantir 這代表我們可以暢所欲言，說出顯而易見的真相，也說出一些不那麼顯而易見的真相。我們得以捍衛烏克蘭。我們捍衛了以色列。我們顯然一直都在保護身處險境的自家部隊。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=1209s" target="_blank" rel="noopener noreferrer">20:09</a> 這些都是市場未必能理解的事，或者你會面臨要求改變的壓力，又或者是我們在 Palantir 毫不留情地拔擢人才的方式，這些都需要保護機制。而我顯然會對創辦人和準備創業的人說，如果你想把你的夢想交到資本市場那些人手裡——他們早上醒來，花 5 分鐘想想你的事，回家路上也許吸一口古柯鹼，然後再趕去他們在加勒比海的家。那你真是瘋了——所以你應該直接下載我們的 F 類股結構。</p>
+<p><a href="https://www.youtube.com/watch?v=NJuVfCYdADc&amp;t=1240s" target="_blank" rel="noopener noreferrer">20:40</a> 如果連 Anthropic 都覺得值得抄，那對你來說也絕對值得抄。直接抄就對了。我不知道該怎麼接這句話。那我們就到這裡結束吧。Karp 博士，非常感謝您……</p>
+</article></main>
+<footer>
+<p>本譯文為非官方翻譯，完整版權歸原頻道 <strong>Deirdre Bosa</strong>所有；AI 翻譯未對照原音，僅供閱讀與研究。</p>
+<p>製作分工：AGY（批次初譯）、Claude Sonnet（修詞）、Claude Opus（跨片統一審查）。</p>
+</footer>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視"><button type="button" aria-label="關閉放大檢視">關閉（Esc）</button></div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'), big=box.querySelector('img')||box.appendChild(document.createElement('img')), btn=box.querySelector('button'), last=null;
+  function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;box.classList.add('is-open');btn.focus();}
+  function close(){box.classList.remove('is-open');big.removeAttribute('src');if(last){last.focus();}}
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click',function(){open(img);});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img);}});
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target===btn){close();}});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('is-open'))return;
+    if(e.key==='Escape'){close();}
+    if(e.key==='Tab'){e.preventDefault();btn.focus();}
+  });
+})();
+</script>
+</body>
+</html>

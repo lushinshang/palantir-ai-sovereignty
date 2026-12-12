@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <title>企業 AI 導入決策鏈</title>
+  <desc>直式動態決策流程：從界定任務與錯誤代價到設定人工審核與切換門檻。</desc>
+  <defs>
+    <marker id="arrow-dm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#cc785c"/>
+    </marker>
+    <style>
+      .bg { fill: #faf9f5; }
+      .title { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 36px; font-weight: 700; fill: #141413; }
+      .step-box { fill: #f5f0e8; stroke: #d8cfc4; stroke-width: 2.5; }
+      .hub-box { fill: #fff6f2; stroke: #cc785c; stroke-width: 3; }
+      .opt-box { fill: #ffffff; stroke: #cc785c; stroke-width: 2.5; }
+      .txt-main { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 28px; font-weight: 700; fill: #141413; }
+      .txt-hub { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 28px; font-weight: 700; fill: #984b33; }
+      .txt-opt { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 26px; font-weight: 600; fill: #3d3d3a; }
+      .conn { stroke: #cc785c; stroke-width: 3.5; fill: none; marker-end: url(#arrow-dm); }
+      
+      @keyframes pulseFlow {
+        0% { stroke-dashoffset: 28; opacity: 0.45; }
+        100% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      @keyframes fadeStep {
+        from { opacity: 0.35; }
+        to { opacity: 1; }
+      }
+      .anim-1 { animation: fadeStep 0.8s ease-out 0.1s both; }
+      .anim-2 { animation: fadeStep 0.8s ease-out 0.4s both; }
+      .anim-3 { animation: fadeStep 0.8s ease-out 0.7s both; }
+      .anim-4 { animation: fadeStep 0.8s ease-out 1.0s both; }
+      .conn-flow { stroke-dasharray: 8 6; animation: pulseFlow 1.6s linear infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-1, .anim-2, .anim-3, .anim-4 { animation: none; opacity: 1; }
+        .conn-flow { animation: none; stroke-dasharray: none; opacity: 1; }
+      }
+
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="720" height="1280"/>
+  <text class="title" x="360" y="68" text-anchor="middle">企業 AI 導入決策鏈</text>
+
+  <g class="anim-1">
+    <rect class="step-box" x="90" y="120" width="540" height="110" rx="14"/>
+    <text class="txt-main" x="360" y="185" text-anchor="middle">界定任務與錯誤代價</text>
+    <rect class="step-box" x="90" y="295" width="540" height="110" rx="14"/>
+    <text class="txt-main" x="360" y="360" text-anchor="middle">盤點資料與權限邊界</text>
+  </g>
+  <path class="conn conn-flow" d="M 360 230 L 360 290"/>
+
+  <g class="anim-2">
+    <rect class="hub-box" x="90" y="470" width="540" height="110" rx="14"/>
+    <text class="txt-hub" x="360" y="535" text-anchor="middle">評估模型路線</text>
+    <rect class="opt-box" x="50" y="655" width="285" height="120" rx="14"/>
+    <text class="txt-opt" x="192" y="725" text-anchor="middle">開放權重微調</text>
+    <rect class="opt-box" x="385" y="655" width="285" height="120" rx="14"/>
+    <text class="txt-opt" x="527" y="725" text-anchor="middle">閉源 API 或混合路由</text>
+  </g>
+  <path class="conn conn-flow" d="M 360 405 L 360 465"/>
+  <path class="conn conn-flow" d="M 280 580 L 198 650"/>
+  <path class="conn conn-flow" d="M 440 580 L 522 650"/>
+
+  <g class="anim-3">
+    <rect class="step-box" x="90" y="860" width="540" height="110" rx="14"/>
+    <text class="txt-main" x="360" y="925" text-anchor="middle">接回語意層與動作限制</text>
+  </g>
+  <path class="conn conn-flow" d="M 192 775 L 280 855"/>
+  <path class="conn conn-flow" d="M 527 775 L 440 855"/>
+
+  <g class="anim-4">
+    <rect class="hub-box" x="90" y="1055" width="540" height="110" rx="14"/>
+    <text class="txt-hub" x="360" y="1120" text-anchor="middle">設定人工審核與切換門檻</text>
+  </g>
+  <path class="conn conn-flow" d="M 360 970 L 360 1050"/>
+</svg>

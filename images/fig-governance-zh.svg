@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <title>兩家公司長期控制權結構對照</title>
+  <desc>依 SEC 公開申報文件整理之 Palantir 與 Anthropic 股權投票權與董事控制權結構對照。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf9f5; }
+      .title { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 26px; font-weight: 700; fill: #141413; }
+      .panel { fill: #f5f0e8; stroke: #d8cfc4; stroke-width: 2; }
+      .panel-lbl { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 22px; font-weight: 700; fill: #141413; }
+      .card { fill: #ffffff; stroke: #d8cfc4; stroke-width: 1.5; }
+      .card-hi { fill: #fff6f2; stroke: #cc785c; stroke-width: 2; }
+      .card-txt { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 19px; font-weight: 500; fill: #3d3d3a; }
+      .card-hi-txt { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 19px; font-weight: 700; fill: #984b33; }
+      .foot { fill: #ebe6df; stroke: #cc785c; stroke-width: 1.5; }
+      .foot-txt { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 19px; font-weight: 700; fill: #141413; }
+      
+      @keyframes pulseFlow {
+        0% { stroke-dashoffset: 28; opacity: 0.45; }
+        100% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      @keyframes fadeStep {
+        from { opacity: 0.35; }
+        to { opacity: 1; }
+      }
+      .anim-1 { animation: fadeStep 0.8s ease-out 0.1s both; }
+      .anim-2 { animation: fadeStep 0.8s ease-out 0.4s both; }
+      .anim-3 { animation: fadeStep 0.8s ease-out 0.7s both; }
+      .anim-4 { animation: fadeStep 0.8s ease-out 1.0s both; }
+      .conn-flow { stroke-dasharray: 8 6; animation: pulseFlow 1.6s linear infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-1, .anim-2, .anim-3, .anim-4 { animation: none; opacity: 1; }
+        .conn-flow { animation: none; stroke-dasharray: none; opacity: 1; }
+      }
+
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1200" height="675"/>
+  <text class="title" x="600" y="54" text-anchor="middle">兩家公司長期控制權結構對照</text>
+
+  <g class="anim-1">
+    <rect class="panel" x="60" y="95" width="510" height="440" rx="14"/>
+    <text class="panel-lbl" x="315" y="145" text-anchor="middle">Palantir 投票權設計</text>
+    <rect class="card" x="95" y="180" width="440" height="90" rx="10"/>
+    <text class="card-txt" x="315" y="232" text-anchor="middle">Class A：每股 1 票</text>
+    <rect class="card" x="95" y="295" width="440" height="90" rx="10"/>
+    <text class="card-txt" x="315" y="347" text-anchor="middle">Class B：每股 10 票</text>
+    <rect class="card-hi" x="95" y="410" width="440" height="95" rx="10"/>
+    <text class="card-hi-txt" x="315" y="464" text-anchor="middle">Class F：維持創辦人約 49.999999%</text>
+  </g>
+
+  <g class="anim-2">
+    <rect class="panel" x="630" y="95" width="510" height="440" rx="14"/>
+    <text class="panel-lbl" x="885" y="145" text-anchor="middle">Anthropic 雙層制衡</text>
+    <rect class="card-hi" x="665" y="195" width="440" height="125" rx="10"/>
+    <text class="card-hi-txt" x="885" y="265" text-anchor="middle">Class F：單一股握 50.1% 普通投票權</text>
+    <rect class="card-hi" x="665" y="355" width="440" height="125" rx="10"/>
+    <text class="card-hi-txt" x="885" y="425" text-anchor="middle">Class T：長期利益信託選任多數董事</text>
+  </g>
+
+  <g class="anim-3">
+    <rect class="foot" x="160" y="565" width="880" height="70" rx="12"/>
+    <text class="foot-txt" x="600" y="607" text-anchor="middle">結構不同，不能單憑同名推論抄襲</text>
+  </g>
+</svg>

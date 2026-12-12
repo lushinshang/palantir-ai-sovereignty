@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f7b6c%27/%3E%3Cpath d=%27M12 46 26 30l8 8 18-22%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>Palantir CEO Alex Karp AIPCon 12 開場演講（非官方繁中譯文）</title>
+<meta name="description" content="原片發布日期：2026-12-10｜本譯文由 AI 模型翻譯與審查，未經人工校稿與原音複核">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Palantir CEO Alex Karp AIPCon 12 開場演講（非官方繁中譯文）">
+<meta property="og:description" content="原片發布日期：2026-12-10｜本譯文由 AI 模型翻譯與審查，未經人工校稿與原音複核">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Palantir CEO Alex Karp AIPCon 12 開場演講（非官方繁中譯文）">
+<meta name="twitter:description" content="原片發布日期：2026-12-10｜本譯文由 AI 模型翻譯與審查，未經人工校稿與原音複核">
+<meta property="og:url" content="https://lushinshang.github.io/palantir-ai-sovereignty/translation-zh.html">
+<style>
+:root{
+  --bg:#f9f7f4; --surface:#fffdf9; --ink:#1a1a1a; --muted:#5f5b54; --line:#e4dfd6;
+  --accent:#0f7b6c; --accent-ink:#0b5c51; --note:#f0ebe1; --code:#ece6d8; --link:#1f5f99;
+  --card:#fff6e8; --card-line:#e8c99a; --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1b1a18; --surface:#26241f; --ink:#ece8de; --muted:#aaa497; --line:#3a3730;
+    --accent:#4fc1ad; --accent-ink:#7fd6c6; --note:#2f2c25; --code:#33302a; --link:#8fbde8;
+    --card:#2d2820; --card-line:#5b4a30; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;z-index:300}
+.skip:focus{left:8px;top:8px}
+nav.toc{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1120px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;-webkit-overflow-scrolling:touch;min-height:52px;align-items:center}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:inline-block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;min-height:36px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--note);color:var(--ink)}
+a{color:var(--link);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--accent-ink);font-weight:700;letter-spacing:0;font-size:14px}
+h1{margin:0 auto 14px;max-width:820px;font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.3;text-wrap:balance}
+.byline{margin:0 0 6px;color:var(--muted);font-size:14px}
+.video-link{margin:0 0 28px;font-size:14px}
+figure{margin:32px 0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:var(--ar-d,16/9);object-fit:contain;border-radius:12px;
+  box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in}
+@media (max-width:640px){figure picture img{aspect-ratio:var(--ar-m,9/16)}}
+@media (max-width:640px){figure.hero-figure picture img{max-width:300px;margin:0 auto}}
+figure.hero-figure{max-width:720px;margin-left:auto;margin-right:auto}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p.figcap{margin:-18px auto 1.4em;text-align:center;font-size:14px;color:var(--muted)}
+figcaption{margin:10px auto 0;max-width:720px;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
+article{max-width:720px;margin:0 auto}
+article figure.section-figure{margin-left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px))}
+h2{margin:56px 0 12px;font-size:1.55rem;line-height:1.4;scroll-margin-top:72px;text-wrap:balance;
+  border-left:5px solid var(--accent);padding-left:14px;margin-left:-19px}
+h3{margin:36px 0 8px;font-size:1.2rem;line-height:1.45}
+p{margin:0 0 1.1em}
+ul,ol{margin:0 0 1.2em;padding-left:1.4em}
+li{margin:.35em 0}
+strong{font-weight:700}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+section.summary-card{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:6px 22px 10px;margin:24px 0 8px;box-shadow:var(--shadow)}
+section.summary-card h2{margin:14px 0 8px;font-size:1.2rem;border-left:0;padding-left:0;margin-left:0}
+section.summary-card p{margin:0 0 .8em;font-size:16.5px}
+ol.takeaways{padding-left:1.6em}
+ol.takeaways li{margin:.8em 0;padding-left:.2em}
+ol.takeaways li::marker{color:var(--accent-ink);font-weight:700}
+ul.sources li{overflow-wrap:anywhere}
+aside.note{background:var(--note);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;color:var(--ink)}
+aside.note p,aside.note ul{margin:0 0 .6em}
+aside.note ul{padding-left:1.3em}
+figure.diagram{margin:28px 0}
+.mermaid-scroll{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;-webkit-overflow-scrolling:touch}
+.mermaid-scroll pre{margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}
+.mermaid-scroll svg{display:block;margin:0 auto;height:auto;max-width:100%}
+.table-scroll{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.55}
+.table-scroll th,.table-scroll td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table-scroll th{background:var(--note);font-weight:700}
+.table-scroll tr:last-child td{border-bottom:0}
+.table-scroll td.k{font-weight:600;white-space:nowrap}
+.table-scroll td.nw{white-space:nowrap}
+.table-scroll.wide{margin-left:50%;transform:translateX(-50%);width:min(1040px,calc(100vw - 32px))}
+@media (max-width:640px){.table-scroll.wide{margin-left:0;transform:none;width:auto}}
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table{min-width:0}
+  .table-scroll thead{position:absolute;left:-9999px}
+  .table-scroll tr,.table-scroll td{display:block}
+  .table-scroll tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .table-scroll tr:last-child{border-bottom:0}
+  .table-scroll td{padding:2px 0;border:0}
+  .table-scroll td.k{color:var(--accent-ink);white-space:normal}
+  .table-scroll td.nw{white-space:normal}
+  .table-scroll td::before{content:attr(data-label) "：";font-weight:700;color:var(--muted);font-size:13px}
+}
+
+p.lede{margin:0 auto 10px;max-width:760px;color:var(--muted);font-size:16px;line-height:1.65}
+footer{max-width:720px;margin:64px auto 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,18,14,.9);align-items:center;justify-content:center;padding:24px}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+.lightbox button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;
+  background:#fff;color:#222;font-size:15px;cursor:pointer}
+@media (max-width:760px){
+  h2{margin-left:0;border-left:0;padding-left:0;border-top:3px solid var(--accent);padding-top:10px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page{padding:0 16px 64px}
+  header.hero{padding-top:36px}
+  h2{font-size:1.35rem}
+  section.summary-card{padding:4px 16px 8px}
+}
+</style>
+<style data-theme>
+/* theme: custom */
+:root{--bg:#faf9f5;--surface:#f5f0e8;--ink:#141413;--muted:#6c6a64;--line:#e6dfd8;--accent:#cc785c;--accent-ink:#984b33;--note:#f5f0e8;--code:#ece6d8;--link:#984b33;--card:#ffffff;--card-line:#ebe6df;--shadow:0 6px 24px rgba(40,30,10,.08);--th-signal:var(--accent);--th-on-accent:#111111;}
+@media (prefers-color-scheme: dark){:root{--bg:#181715;--surface:#1f1e1b;--ink:#faf9f5;--muted:#a09d96;--line:#383530;--accent:#d9896e;--accent-ink:#d9896e;--note:#252320;--code:#33302a;--link:#d9896e;--card:#252320;--card-line:#383530;--shadow:0 6px 24px rgba(0,0,0,.35);--th-signal:var(--accent);--th-on-accent:#111111;}}
+.skip{color:var(--th-on-accent)}
+h1{word-break:keep-all;overflow-wrap:anywhere;}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav class="toc" aria-label="章節導覽"><ul><li><a href="#sec-1" title="全文">全文</a></li></ul></nav>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">全文譯本（非官方）</p>
+<h1>Palantir CEO Alex Karp AIPCon 12 開場演講（非官方繁中譯文）</h1>
+<p class="lede">原片發布日期：2026-12-10｜本譯文由 AI 模型翻譯與審查，未經人工校稿與原音複核</p>
+<p class="byline">譯本整理：2026-12-12</p>
+</header>
+<main id="main"><article>
+<aside class="note"><p>本譯文為非官方繁體中文翻譯，由 AGY、Claude Sonnet 與 Claude Opus 協作完成，未經人工逐句校稿，僅供研究與對照閱讀。如有出入，請以原片為準。</p></aside>
+<ul><li>原影片連結：<a href="https://www.youtube.com/watch?v=NOeI8IakioU" target="_blank" rel="noopener noreferrer">YouTube 原片</a></li><li>雙語同步播放器：<a href="player-aipcon12.html">player-aipcon12.html</a></li><li>返回導讀主文：<a href="index.html">整合深度導讀</a></li></ul>
+<hr>
+<h2 id="sec-1">全文</h2>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=0s" target="_blank" rel="noopener noreferrer">00:00</a> 請歡迎 Palantir 共同創辦人暨執行長 Alex Karp 博士。</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=8s" target="_blank" rel="noopener noreferrer">00:08</a> 是啊，現在我們成了一家真正的公司，感覺總是很不真實。我們在矽谷起家，離這裡不遠，而且在最初的幾年裡，現場其實就有不少當初和我一起創辦公司的人。最值得一提的是在場的 Ted，他每 5 天就能把自己蛻變成一個全新且更重要的領導者。但眾所周知，我們一開始是為美國政府打造產品，更具體地說，是為了那些冒著生命危險的人。</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=43s" target="_blank" rel="noopener noreferrer">00:43</a> 而第一個產品其實就用在美國特種作戰司令部。而從那時到現在真正貫穿始終的信念是，我們真的深信自己必須服務那些士兵，而且我們知道，如果我們的產品不管用，他們就無法活著回家。然後在我們打造的所有東西中，像是前線部署工程師（FDE）這套做法，我的意思是，基本上我們打造的每一樣東西，當初人人都嘲笑，現在人人都抄襲，包括世界上最知名的商業領袖，他們以前嘲笑這些東西，現在卻說著他們不懂的詞彙，像是本體論（Ontology）、FDE 和主權（Sovereign）。</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=81s" target="_blank" rel="noopener noreferrer">01:21</a> 這真的很有意思。你們真的該去聽聽他們講的話，因為字眼全都一模一樣，但背後的意義卻完全不同。但最值得注意的事實之一是，本體論其實源自 Palantir 最早期的歲月。那是一個用來將分析師的知識延伸到資料集的產品，當時你在那些資料集中有 ML 卻還沒有模型。這就是這個詞的由來，也是我們最初開始打造的東西。</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=111s" target="_blank" rel="noopener noreferrer">01:51</a> 所以這件事很奇妙，本體論真的是我們想出來的概念。實際上，在這件事上，是 Bob McGrew 和 Aki，還有我們一群人，想做一件當時根本做不到的事，也就是把文字和結構化資料整合起來，而當時能做到這點的產品遠遠不足，實際上得靠人工處理，而且只在非常特定的案例中才派得上用場。</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=142s" target="_blank" rel="noopener noreferrer">02:22</a> 那個產品加上我們想與客戶目標一致的強烈渴望與承諾，也就是說，只有創造出價值，我們才拿得到錢；並在它的下游建立起一套架構，我們就是這樣把它做出來的。我們先推出了第一個產品，接著是本體論，後來有了 Foundry，現在則有 AIP 和我們發起的主權運動，我們至今仍是這場運動的領導者，現在更與合作夥伴一起將它推向世界，現場就有許多我們的夥伴。</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=173s" target="_blank" rel="noopener noreferrer">02:53</a> 這一切真的都源自那段早期歲月，以及那份與客戶一致的初衷。接著如果快轉到現在，經濟成長的核心問題是什麼？甚至我會說，還包括政治穩定。問題在於，企業要如何維持並擴大自己創造的價值？現在有個很紅的說法，也就是我們在談的企業的獨特優勢（alpha）。你要如何保住它並擴大它？而這個嘛，再說一次，我跟主導封閉模型世界的人其實處得非常好，但他們的模式是一家公司主宰一切。</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=209s" target="_blank" rel="noopener noreferrer">03:29</a> 我們的模式是讓你的公司真正存活下來並且蓬勃發展。而你要怎麼做到這一點？你靠的是擁有開放權重模型，由你自己來訓練這些模型。你用本體論來訓練模型，進而掌握自己的企業。你需要保住自己業務的邏輯、自己業務的資料、自己業務的決策權，這一切我們都能幫你做到。你將擁有整個技術堆疊。我們從運算資源一路貫穿到最前線。我們與每一位合作夥伴的目標都一致。</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=242s" target="_blank" rel="noopener noreferrer">04:02</a> 所以今天現場有非常多合作夥伴。我們是真的需要你們贏。從歷史來看，矽谷最不擅長的事情之一，就是真正跟別人合作。在矽谷，合作的概念就是你……老實說，他們內部有個粗俗的說法，他們不希望我講出來。就像在監獄裡找人結盟一樣。他們就是這樣看待合作的。這就是他們心目中的合作關係。只是你沒意識到，那個妝是化來做什麼的。事情就是這麼回事。</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=274s" target="_blank" rel="noopener noreferrer">04:34</a> 但我們不信這一套。我們相信的是，你們會變得更強、更好。我們會用 Foundry、本體論、主權運動、開放權重模型與合作夥伴關係來促成這件事。我們將會運用……我的意思是，現在的 Palantir，起初我們基本上是情報與國防領域的市場開創者。而現在，我們正與合作夥伴一起成為主權運動的市場開創者。我們會動用我們手邊的每一項資源。我們有能力進入一個市場並讓大家紛紛跟進，看看現在每個人都在學我們說話、試圖模仿我們的做法就知道了。</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=311s" target="_blank" rel="noopener noreferrer">05:11</a> 我們會動用我們的資本。我們會動用我們的專業知識。我們會善用我們絕佳的市場定位來推動這場運動、壯大這場運動。而我們要做這件事的方式，就跟我們過去一樣，就像我們當初在情報與國防領域為西方所做的那樣，在那裡，你知道，很多東西背後是我們在驅動，雖然這有點爭議，烏克蘭就是一個例子，我們的第一個承諾就是真正讓它管用。我們的第二個承諾是讓它運作得更好。第三個承諾是確保你們真正擁有它。然後我們也想賺點錢。</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=342s" target="_blank" rel="noopener noreferrer">05:42</a> 所以基本上，我們從一開始就相信，應該在你們賺到錢之後，我們才收錢。而我們參與的、你們也參與其中的這場運動，是攸關西方、攸關美國的基石性運動。因為如果企業沒有主權、如果你無法掌控自己的獨特優勢、如果你無法打造屬於並能留住的東西，就不可能有政治與經濟的穩定，你就無法公平競爭並擊敗你的競爭對手，</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=375s" target="_blank" rel="noopener noreferrer">06:15</a> 因為你做出的成果正透過封閉模型轉移給他們；而關鍵是，你從運算到執行都擁有整個技術堆疊。而這場運動將會帶來改變，而且主要會改變美國。話說回來，我人生有一半的時間都在歐洲度過。我非常希望歐洲能發展得好。歐洲確實有些地區表現得不錯，大體上就是與俄羅斯接壤的那些國家。但這主要是一場美國的運動，一場正在美國發生的運動。</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=406s" target="_blank" rel="noopener noreferrer">06:46</a> 而這個國家的 GDP 以及在座的各家企業，正站在這場運動的最前線。而本體論、主權、我們完全一致的目標、美國的合作夥伴，正是這一切真正的基石。最後一點，但或許同樣重要的是，這場運動還處於萌芽階段。當我們剛進入國防科技領域時，有一次我跟一位非常著名的參議員聊天，他問我：你覺得我們應該花多少錢在現代化科技上？我當時就說，如果我們能拿到國防部（DOD）預算的 1%，那就太驚人了。</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=437s" target="_blank" rel="noopener noreferrer">07:17</a> 結果這位非常、非常精明的參議員說，不可能會有人同意的。這大概是 7 年前的事了。現在，每個人都支持現代化。企業導入 AI 系統架構的情況，也完全一模一樣。看起來好像已經……大家覺得這市場已經很大了。其實還不算大。它未來將會涵蓋整家企業。你們要如何做決策？你們要如何掌控自己的供應鏈？你們要如何讓這一切變得透明？你們要如何用有效率的方式打造產品？</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=469s" target="_blank" rel="noopener noreferrer">07:49</a> 你們要如何提升員工技能，讓他們變得更有價值、更開心，並支持創新？你們要如何確保股東能獲得回報？你們要如何在企業依然屬於你們的前提下，重塑你們的企業？這就是現況，而且從 Palantir 內部的角度來看，這也是我們有史以來最酷的時刻。或許除了最初那幾年之外吧，但那時候我們幾乎隨時都快倒閉了。所以那時候除了每個星期五之外都很酷。我當時就在想，到底誰會……事實上，Palantir 的領導層大多是這樣挑出來的，因為我想，就算公司沒錢了，這群人還是會繼續工作。</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=502s" target="_blank" rel="noopener noreferrer">08:22</a> 你在 Palantir 就是這樣拿到領導職位的。就是說，你們就是那群會繼續做下去的人。現場也有很多 Palantir 員工。我們經歷過 18 年沒賺錢的日子，還因為採用 FDE、本體論、真正關心客戶和合作夥伴而飽受嘲笑。而在內部，你們現在所互動的 Palantir，在我看來正處於最有趣、最酷的時期。而各位也都在為這一切做出貢獻。是什麼讓 Palantir 變得這麼有趣？</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=534s" target="_blank" rel="noopener noreferrer">08:54</a> 這有內部版本的答案。這也是因為我們正在解決最有趣的主權技術堆疊難題、推動創新，並真正參與這種重大變革。坦白說，我們知道另一種選擇是什麼：要嘛你擁有主權，要嘛我們全都受人支配。所以，我們對那種任人支配的把戲沒興趣。因此，希望大家今天玩得開心。我們現在玩得很開心。是啊，現在真的是很酷的時刻。</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=564s" target="_blank" rel="noopener noreferrer">09:24</a> 大家都以為革命總是少不了性與毒品。有時候確實如此。但有時候，革命也包含努力工作，以及從努力工作中獲得樂趣。對你們這些 Palantir 員工來說，很遺憾，這就是你們身處的革命。反正其他那些事在你們身上本來就行不通。乾脆放棄吧。在 Palantir，我們專注發揮自己的強項。那些東西又不是你們的強項。總有一天會輪到你們的。但現在還不是時候。總之，保重。</p>
+<p><a href="https://www.youtube.com/watch?v=NOeI8IakioU&amp;t=594s" target="_blank" rel="noopener noreferrer">09:54</a> 很高興來到這裡。</p>
+</article></main>
+<footer>
+<p>本譯文為非官方翻譯，完整版權歸原頻道 <strong>Palantir</strong>所有；AI 翻譯未對照原音，僅供閱讀與研究。</p>
+<p>製作分工：AGY（批次初譯）、Claude Sonnet（修詞）、Claude Opus（跨片統一審查）。</p>
+</footer>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視"><button type="button" aria-label="關閉放大檢視">關閉（Esc）</button></div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'), big=box.querySelector('img')||box.appendChild(document.createElement('img')), btn=box.querySelector('button'), last=null;
+  function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;box.classList.add('is-open');btn.focus();}
+  function close(){box.classList.remove('is-open');big.removeAttribute('src');if(last){last.focus();}}
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click',function(){open(img);});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img);}});
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target===btn){close();}});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('is-open'))return;
+    if(e.key==='Escape'){close();}
+    if(e.key==='Tab'){e.preventDefault();btn.focus();}
+  });
+})();
+</script>
+</body>
+</html>

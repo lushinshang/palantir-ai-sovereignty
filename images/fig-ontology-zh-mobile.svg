@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <title>企業 AI 主權系統分層示意</title>
+  <desc>依 Palantir 架構文件與兩支影片整理之企業 AI 主權系統四層架構直式動態示意。</desc>
+  <defs>
+    <marker id="arrow-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#cc785c"/>
+    </marker>
+    <style>
+      .bg { fill: #faf9f5; }
+      .title { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 36px; font-weight: 700; fill: #141413; }
+      .layer-box { fill: #f5f0e8; stroke: #d8cfc4; stroke-width: 2.5; }
+      .layer-hub { fill: #fff6f2; stroke: #cc785c; stroke-width: 3; }
+      .layer-lbl { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 28px; font-weight: 700; fill: #141413; }
+      .hub-lbl { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 28px; font-weight: 700; fill: #984b33; }
+      .node-box { fill: #ffffff; stroke: #d8cfc4; stroke-width: 2; }
+      .node-hub { fill: #ffffff; stroke: #cc785c; stroke-width: 2; }
+      .node-txt { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 26px; font-weight: 500; fill: #3d3d3a; }
+      .conn { stroke: #cc785c; stroke-width: 3.5; fill: none; marker-end: url(#arrow-m); }
+      
+      @keyframes pulseFlow {
+        0% { stroke-dashoffset: 28; opacity: 0.45; }
+        100% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      @keyframes fadeStep {
+        from { opacity: 0.35; }
+        to { opacity: 1; }
+      }
+      .anim-1 { animation: fadeStep 0.8s ease-out 0.1s both; }
+      .anim-2 { animation: fadeStep 0.8s ease-out 0.4s both; }
+      .anim-3 { animation: fadeStep 0.8s ease-out 0.7s both; }
+      .anim-4 { animation: fadeStep 0.8s ease-out 1.0s both; }
+      .conn-flow { stroke-dasharray: 8 6; animation: pulseFlow 1.6s linear infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-1, .anim-2, .anim-3, .anim-4 { animation: none; opacity: 1; }
+        .conn-flow { animation: none; stroke-dasharray: none; opacity: 1; }
+      }
+
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="720" height="1280"/>
+  <text class="title" x="360" y="68" text-anchor="middle">企業 AI 主權系統分層示意</text>
+  <g class="anim-1">
+    <rect class="layer-box" x="45" y="110" width="630" height="210" rx="16"/>
+    <text class="layer-lbl" x="360" y="160" text-anchor="middle">原始資料與紀錄</text>
+    <rect class="node-box" x="75" y="190" width="265" height="95" rx="12"/>
+    <text class="node-txt" x="207" y="246" text-anchor="middle">非結構化文字</text>
+    <rect class="node-box" x="380" y="190" width="265" height="95" rx="12"/>
+    <text class="node-txt" x="512" y="246" text-anchor="middle">結構化資料庫</text>
+  </g>
+  <g class="anim-2">
+    <rect class="layer-hub" x="45" y="375" width="630" height="240" rx="16"/>
+    <text class="hub-lbl" x="360" y="425" text-anchor="middle">語意與執行中樞：Ontology</text>
+    <rect class="node-hub" x="68" y="460" width="180" height="115" rx="12"/>
+    <text class="node-txt" x="158" y="527" text-anchor="middle">物件與關聯</text>
+    <rect class="node-hub" x="270" y="460" width="180" height="115" rx="12"/>
+    <text class="node-txt" x="360" y="527" text-anchor="middle">權限控管</text>
+    <rect class="node-hub" x="472" y="460" width="180" height="115" rx="12"/>
+    <text class="node-txt" x="562" y="527" text-anchor="middle">可執行動作</text>
+  </g>
+  <g class="anim-3">
+    <rect class="layer-box" x="45" y="670" width="630" height="240" rx="16"/>
+    <text class="layer-lbl" x="360" y="720" text-anchor="middle">模型與訓練層</text>
+    <rect class="node-box" x="68" y="755" width="180" height="115" rx="12"/>
+    <text class="node-txt" x="158" y="822" text-anchor="middle">開放權重模型</text>
+    <rect class="node-box" x="270" y="755" width="180" height="115" rx="12"/>
+    <text class="node-txt" x="360" y="822" text-anchor="middle">微調平台</text>
+    <rect class="node-box" x="472" y="755" width="180" height="115" rx="12"/>
+    <text class="node-txt" x="562" y="822" text-anchor="middle">閉源模型 API</text>
+  </g>
+  <g class="anim-4">
+    <rect class="layer-box" x="45" y="965" width="630" height="210" rx="16"/>
+    <text class="layer-lbl" x="360" y="1015" text-anchor="middle">營運落地與人工把關</text>
+    <rect class="node-box" x="75" y="1045" width="265" height="95" rx="12"/>
+    <text class="node-txt" x="207" y="1101" text-anchor="middle">工作流程</text>
+    <rect class="node-box" x="380" y="1045" width="265" height="95" rx="12"/>
+    <text class="node-txt" x="512" y="1101" text-anchor="middle">人工審核</text>
+  </g>
+  <path class="conn conn-flow" d="M 360 320 L 360 370"/>
+  <path class="conn conn-flow" d="M 360 615 L 360 665"/>
+  <path class="conn conn-flow" d="M 360 910 L 360 960"/>
+</svg>

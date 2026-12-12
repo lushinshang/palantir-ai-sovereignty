@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f7b6c%27/%3E%3Cpath d=%27M12 46 26 30l8 8 18-22%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>Palantir CEO Alex Karp AIPCon 12 開場演講（中英雙語字幕）</title>
+<meta name="description" content="〈Palantir CEO Alex Karp Opening Remarks | AIPCon 12〉繁中與英文雙語字幕播放器：影片嵌入自 YouTube，字幕由 AI 模型翻譯，非官方。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Palantir CEO Alex Karp AIPCon 12 開場演講（中英雙語字幕）">
+<meta property="og:description" content="〈Palantir CEO Alex Karp Opening Remarks | AIPCon 12〉繁中與英文雙語字幕播放器：影片嵌入自 YouTube，字幕由 AI 模型翻譯，非官方。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Palantir CEO Alex Karp AIPCon 12 開場演講（中英雙語字幕）">
+<meta name="twitter:description" content="〈Palantir CEO Alex Karp Opening Remarks | AIPCon 12〉繁中與英文雙語字幕播放器：影片嵌入自 YouTube，字幕由 AI 模型翻譯，非官方。">
+<style>
+:root{
+  --bg:#f9f7f4; --surface:#fffdf9; --ink:#1a1a1a; --muted:#5f5b54; --line:#e4dfd6;
+  --accent:#0f7b6c; --accent-ink:#0b5c51; --note:#f0ebe1; --code:#ece6d8; --link:#1f5f99;
+  --card:#fff6e8; --card-line:#e8c99a; --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1b1a18; --surface:#26241f; --ink:#ece8de; --muted:#aaa497; --line:#3a3730;
+    --accent:#4fc1ad; --accent-ink:#7fd6c6; --note:#2f2c25; --code:#33302a; --link:#8fbde8;
+    --card:#2d2820; --card-line:#5b4a30; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;z-index:300}
+.skip:focus{left:8px;top:8px}
+a{color:var(--link);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1040px;margin:0 auto;padding:0 20px 64px}
+header.hero{padding:32px 0 14px;text-align:center}
+.eyebrow{margin:0 0 6px;color:var(--accent-ink);font-weight:700;font-size:14px}
+h1{margin:0 auto 8px;max-width:860px;font-size:clamp(1.3rem,1rem + 1.6vw,1.9rem);line-height:1.35;text-wrap:balance}
+.lede{margin:0 auto 8px;max-width:760px;color:var(--muted);font-size:15px;line-height:1.6}
+nav.links{font-size:14px;color:var(--muted)}
+nav.links a{display:inline-block;padding:4px 6px;min-height:32px}
+.player-container{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.player-container iframe,.player-container #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fs-exit-btn{display:none;position:absolute;top:14px;right:14px;z-index:2147483647;background:rgba(0,0,0,.75);color:#fff;
+  border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:8px 16px;font-size:.88rem;font-weight:600;cursor:pointer;min-height:40px}
+.overlay-sub{display:none;position:absolute;bottom:clamp(30px,4.6vw,60px);left:50%;transform:translateX(-50%);width:min(80%,1040px);
+  text-align:center;pointer-events:none;z-index:2147483646}
+.overlay-sub-box{display:inline-block;background:rgba(0,0,0,.5);border:0;border-radius:8px;padding:2px 12px;max-width:100%}
+.ov-zh{font-size:clamp(.95rem,1.9vw,1.35rem);font-weight:600;line-height:1.35;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.95)}
+.ov-en{font-size:clamp(.75rem,1.25vw,.95rem);color:#ececec;margin-top:1px;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.95)}
+.player-container:fullscreen{width:100vw;height:100vh;border-radius:0;aspect-ratio:auto}
+.player-container:-webkit-full-screen{width:100vw;height:100vh;border-radius:0;aspect-ratio:auto}
+.player-container:fullscreen .overlay-sub,.player-container:-webkit-full-screen .overlay-sub,
+.player-container:fullscreen .fs-exit-btn,.player-container:-webkit-full-screen .fs-exit-btn{display:block}
+.player-container.is-web-fs{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+  max-width:100%!important;z-index:9999999!important;border-radius:0!important;aspect-ratio:auto!important}
+.player-container.is-web-fs .overlay-sub,.player-container.is-web-fs .fs-exit-btn{display:block!important}
+.yt-fallback{margin:12px 0 0;padding:12px 16px;border-radius:10px;background:var(--card);border:1px solid var(--card-line);font-size:15px}
+.sub{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:4.4em;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.zh{font-size:clamp(1rem,.95rem + .55vw,1.22rem);font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.en{font-size:clamp(.82rem,.78rem + .3vw,.98rem);color:var(--muted);margin-top:2px;line-height:1.4;overflow-wrap:anywhere}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.bar label{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);max-width:100%}
+button,select{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;
+  font:inherit;font-size:15px;cursor:pointer;min-height:40px;max-width:100%}
+button:hover,select:hover{border-color:var(--accent)}
+button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-ink);background:var(--note)}
+label:has(#chap){display:flex;align-items:center;gap:.5em;max-width:100%}
+#chap{flex:1 1 auto;min-width:0;max-width:min(420px,100%)}
+#list{list-style:none;margin:12px 0 0;padding:0;max-height:50vh;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+#list li{border-bottom:1px solid var(--line)}
+#list li:last-child{border-bottom:0}
+#list button{display:block;width:100%;text-align:left;border:0;border-radius:0;background:transparent;padding:10px 14px;font-size:15px;line-height:1.55;min-height:0}
+#list button:hover{background:var(--note)}
+#list li.on button{background:var(--card);box-shadow:inset 4px 0 0 var(--accent);font-weight:600}
+#list .ts{color:var(--muted);margin-right:10px;font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
+#list .le{display:block;color:var(--muted);font-size:14px;font-weight:400}
+section.note{margin-top:28px;padding:6px 20px 10px;background:var(--note);border-left:4px solid var(--accent);border-radius:8px;font-size:15px}
+section.note h2{font-size:1.1rem;margin:12px 0 6px}
+section.note h3{font-size:1rem;margin:14px 0 4px}
+section.note p{margin:0 0 .7em}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page{padding:0 16px 48px}
+  header.hero{padding-top:20px}
+  .player-container{border-radius:8px}
+  .sub{padding:7px 10px;min-height:3.9em}
+  .overlay-sub{width:94%}
+  .ov-zh{font-size:clamp(.9rem,3.8vw,1.1rem)}
+  .ov-en{font-size:clamp(.72rem,3vw,.88rem)}
+  section.note{padding:4px 14px 8px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到播放器</a>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">雙語字幕播放器</p>
+<h1>Palantir CEO Alex Karp AIPCon 12 開場演講（中英雙語字幕）</h1>
+<nav class="links" aria-label="相關頁面"><a href="index.html">整合深度導讀</a>　<a href="translation-aipcon12.html">全文譯本</a>　<a href="https://www.youtube.com/watch?v=NOeI8IakioU" target="_blank" rel="noopener noreferrer">YouTube 原影片</a></nav>
+</header>
+<main id="main">
+<div class="player-container" id="player-box">
+<div id="yt"></div>
+<button type="button" class="fs-exit-btn" id="fs-close" aria-label="結束全螢幕">✕ 結束全螢幕</button>
+<div class="overlay-sub" aria-hidden="true"><div class="overlay-sub-box" id="ov-box" style="display:none"><div class="ov-zh" id="ov-zh"></div><div class="ov-en" id="ov-en" lang="en"></div></div></div>
+</div>
+<p class="yt-fallback" id="yt-fallback" role="alert" hidden>影片無法在本頁播放<span id="yt-err"></span>，請至 <a id="yt-link" href="https://www.youtube.com/watch?v=NOeI8IakioU" target="_blank" rel="noopener noreferrer">YouTube 原影片</a> 觀看。</p>
+<noscript><p class="yt-fallback">本頁需要 JavaScript 才能播放與同步字幕，請至 <a href="https://www.youtube.com/watch?v=NOeI8IakioU">YouTube 原影片</a> 觀看。</p></noscript>
+<div class="sub" aria-live="off">
+<div class="zh" id="zh">按下播放後，字幕會在這裡同步顯示</div>
+<div class="en" id="en" lang="en">Subtitles appear here once the video plays.</div>
+</div>
+<div class="bar" role="toolbar" aria-label="字幕控制">
+<button type="button" id="tz" aria-pressed="true">中文</button>
+<button type="button" id="te" aria-pressed="true" lang="en">English</button>
+<button type="button" id="fs" aria-pressed="false">全螢幕字幕</button>
+<button type="button" id="tl" aria-pressed="false" aria-controls="list">字幕清單</button>
+<label>速度 <select id="sp" aria-label="播放速度"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+</div>
+<ol id="list" aria-label="字幕清單（點一句跳到該處）" hidden></ol>
+<section class="note" aria-labelledby="notice-h">
+<h2 id="notice-h">說明與版權聲明</h2>
+<p>本網頁僅供個人技術學習、研究與語言交流之用。影片直接嵌入自 YouTube 官方來源，完整版權歸原頻道 <strong>Palantir</strong>所有。</p>
+<p>本站僅就原影片內容整理並製作繁體中文翻譯字幕，與影片進行時間軸同步疊加呈現，以利中文社群交流學習。字幕由 AI 模型翻譯與審校，未經人工校稿，也未對照原音逐句核對，可能有誤聽或誤譯；內容以原影片為準。</p>
+<p>如翻譯有未臻完善之處，誠摯歡迎指教；若您喜歡這部影片，誠摯推薦前往 <a href="https://www.youtube.com/watch?v=NOeI8IakioU" target="_blank" rel="noopener noreferrer">YouTube 原始影片</a> 按讚、留言並訂閱原作者頻道，支持原創作者。影片若無法在本頁播放，請直接至 YouTube 原影片觀看。</p>
+<p>權利人如要求下架，將立即移除本頁。</p>
+<p>若無法於內嵌播放器觀看，請點擊上方連結前往 YouTube 原影片。</p>
+<p>相關頁面：<a href="index.html">整合深度導讀</a>、<a href="translation-aipcon12.html">全文譯本</a>。</p>
+<h3>AI 製作聲明</h3>
+<p>本頁面之雙語字幕由 AGY、Claude Sonnet 與 Claude Opus 協作翻譯與統一審查，未經人工逐句校稿亦未對照原音。</p>
+</section>
+</main>
+</div>
+<script type="application/json" id="cue-data">{"video_id":"NOeI8IakioU","bilingual":true,"chapters":[],"cues":[[0.56,5.94,"請歡迎 Palantir 共同創辦人暨執行長 Alex Karp 博士。","Please welcome co-founder and chief executive officer of Palantir, Dr. Alex Karp."],[8.32,13.82,"是啊，現在我們成了一家真正的公司，感覺總是很不真實。","Yeah, it's always surreal now that we're a real company."],[14.22,24.22,"我們在矽谷起家，離這裡不遠，而且在最初的幾年裡，現場其實就有不少當初和我一起創辦公司的人。","We started off in Silicon Valley, not very far away from here, and the first couple of years, we actually have a number of the people who built the company with me here."],[24.22,33.1,"最值得一提的是在場的 Ted，他每 5 天就能把自己蛻變成一個全新且更重要的領導者。","We have, most notably here, Ted, who has been able to change himself every five days into a new and more important leader."],[33.24,42.66,"但眾所周知，我們一開始是為美國政府打造產品，更具體地說，是為了那些冒著生命危險的人。","But we started off, as is commonly known, building products for the U.S. government, but more specifically for people who were risking their lives."],[43.08,46.82,"而第一個產品其實就用在美國特種作戰司令部。","And the first product was actually used in Special Operations Command."],[46.82,58.8,"而從那時到現在真正貫穿始終的信念是，我們真的深信自己必須服務那些士兵，","And the thing that really is a through line from then to now is we really just believed we had to serve those soldiers"],[58.8,62.76,"而且我們知道，如果我們的產品不管用，他們就無法活著回家。","and that if our products didn't work, we knew they wouldn't come home alive."],[63.34,72.648,"然後在我們打造的所有東西中，像是前線部署工程師（FDE）這套做法，我的意思是，基本上我們打造的每一樣東西，當初人人都嘲笑，現在人人都抄襲，","And then from all the things we built, the FDE thing, I mean, basically everything that we built, that everyone derided, that now everyone copies,"],[72.648,81.36,"包括世界上最知名的商業領袖，他們以前嘲笑這些東西，現在卻說著他們不懂的詞彙，像是本體論（Ontology）、FDE 和主權（Sovereign）。","including the most famous business leaders in the world who made fun of it and now say words they don't understand, like ontology and FDE and Sovereign."],[81.8,83.64,"這真的很有意思。","And it's like, it's really interesting."],[83.74,88.2,"你們真的該去聽聽他們講的話，因為字眼全都一模一樣，但背後的意義卻完全不同。","You should really go listen to them because the words are all the words are the same, but the meaning isn't."],[89.16,97.14,"但最值得注意的事實之一是，本體論其實源自 Palantir 最早期的歲月。","But one of the most notable facts is ontology actually came from the earliest days of Palantir."],[97.14,108.1,"那是一個用來將分析師的知識延伸到資料集的產品，當時你在那些資料集中有 ML 卻還沒有模型。","It was a product used to extend the knowledge of the analyst into data sets where you had ML and didn't have models."],[108.64,111.7,"這就是這個詞的由來，也是我們最初開始打造的東西。","And that's where the term came from and that's what we began building."],[111.86,117.54,"所以這件事很奇妙，本體論真的是我們想出來的概念。","So it's this weird thing where ontology really was a concept that we came up with."],[117.54,122.484,"實際上，在這件事上，是 Bob McGrew 和 Aki，","We actually, in this case, it was Bob McGrew and Aki"],[122.484,129.9,"還有我們一群人，想做一件當時根本做不到的事，","and a bunch of us that to do something that you really couldn't do at the time,"],[129.96,141.84,"也就是把文字和結構化資料整合起來，而當時能做到這點的產品遠遠不足，實際上得靠人工處理，而且只在非常特定的案例中才派得上用場。","which was to unify text and structured data in a context where the products that did it were vastly inferior and were really being done by hand and only on very specific cases were useful."],[142.38,150.02,"那個產品加上我們想與客戶目標一致的強烈渴望與承諾，","And that product plus the absolute burning desire and commitment to align with our customers,"],[150.2,156.42,"也就是說，只有創造出價值，我們才拿得到錢；並在它的下游建立起一套架構，我們就是這樣把它做出來的。","meaning we were only going to get paid if there was value, to build a structure downstream of it, which is how we got it."],[156.46,165.321,"我們先推出了第一個產品，接著是本體論，後來有了 Foundry，現在則有 AIP 和我們發起的主權運動，","We came up with our first product and then ontology and then later Foundry and now AIP and the sovereign movement that we launched"],[165.321,171.9,"我們至今仍是這場運動的領導者，現在更與合作夥伴一起將它推向世界，現場就有許多我們的夥伴。","and are still the leaders of and now exposing to the world with partners, there are many of them in the room."],[173.84,178.46,"這一切真的都源自那段早期歲月，以及那份與客戶一致的初衷。","It really came from that early days and that alignment."],[178.92,185.5,"接著如果快轉到現在，經濟成長的核心問題是什麼？","And then if you fast forward to now, what is the core issue for economic growth?"],[185.52,187.54,"甚至我會說，還包括政治穩定。","And I would say even political stability."],[187.54,192.74,"問題在於，企業要如何維持並擴大自己創造的價值？","It's like, how do enterprises maintain and augment the value they create?"],[192.86,195.7,"現在有個很紅的說法，也就是我們在談的企業的獨特優勢（alpha）。","Now the famous term, which we're talking about the alpha of the enterprise."],[196.06,197.72,"你要如何保住它並擴大它？","How do you keep it and augment it?"],[198.88,209.14,"而這個嘛，再說一次，我跟主導封閉模型世界的人其實處得非常好，但他們的模式是一家公司主宰一切。","And this is, you know, and again, I get along actually very well with the people running the closed model world, but their model is one company to rule them all."],[209.58,213.76,"我們的模式是讓你的公司真正存活下來並且蓬勃發展。","Our model is your company will actually exist and thrive."],[213.76,215.0,"而你要怎麼做到這一點？","And how do you do that?"],[215.38,219.82,"你靠的是擁有開放權重模型，由你自己來訓練這些模型。","You do it by having open weight models where, you know, you train those models."],[219.92,223.94,"你用本體論來訓練模型，進而掌握自己的企業。","You use ontology to train the models, to own your enterprise."],[224.42,232.36,"你需要保住自己業務的邏輯、自己業務的資料、自己業務的決策權，這一切我們都能幫你做到。","You need to maintain the logic of your business, the data of your business, the decision-making of your business, all that we can help you do."],[232.78,233.94,"你將擁有整個技術堆疊。","You will own the stack."],[235.0,238.46,"我們從運算資源一路貫穿到最前線。","We go from compute to the front line."],[238.46,242.12,"我們與每一位合作夥伴的目標都一致。","We are aligned with each one of our partners."],[242.54,245.04,"所以今天現場有非常多合作夥伴。","So we have lots and lots of partners in this room."],[245.54,248.26,"我們是真的需要你們贏。","We actually need you to win."],[248.82,255.16,"從歷史來看，矽谷最不擅長的事情之一，就是真正跟別人合作。","One of the things Silicon Valley actually is historically just the worst at is actually partnering with people."],[255.86,262.44,"在矽谷，合作的概念就是你……老實說，他們內部有個粗俗的說法，他們不希望我講出來。","The idea of a partnership in Silicon Valley is you, I mean, honestly, the vulgar way it's explained internally, which they don't want me to say."],[262.52,264.38,"就像在監獄裡找人結盟一樣。","It's like partnering in prison."],[264.72,265.64,"他們就是這樣看待合作的。","That's how they see it."],[265.64,268.32,"這就是他們心目中的合作關係。","That's the partnership they envisioned."],[268.46,271.08,"只是你沒意識到，那個妝是化來做什麼的。","It's just you don't realize what the makeup is for."],[271.62,274.72,"事情就是這麼回事。","That's the way this goes down."],[274.82,276.22,"但我們不信這一套。","But we don't believe in that."],[276.7,280.92,"我們相信的是，你們會變得更強、更好。","We believe in you will be stronger and better."],[281.4,286.32,"我們會用 Foundry、本體論、主權運動、開放權重模型與合作夥伴關係來促成這件事。","We will empower that with foundry, ontology, the sovereign movement, open weight models, partnerships."],[286.32,294.82,"我們將會運用……我的意思是，現在的 Palantir，起初我們基本上是情報與國防領域的市場開創者。","We are going to use, I mean, now Palantir, first we were the market maker in basically intel and defense."],[295.04,300.78,"而現在，我們正與合作夥伴一起成為主權運動的市場開創者。","And now we are with partners, the market maker in the sovereign movement."],[301.02,303.42,"我們會動用我們手邊的每一項資源。","We are going to use every resource we have."],[303.6,310.94,"我們有能力進入一個市場並讓大家紛紛跟進，看看現在每個人都在學我們說話、試圖模仿我們的做法就知道了。","The fact that we can enter a market and get everyone to follow, witness everyone saying what we say and trying to do what we do."],[311.38,312.82,"我們會動用我們的資本。","We will use our capital."],[313.12,314.12,"我們會動用我們的專業知識。","We will use our know-how."],[314.7,320.18,"我們會善用我們絕佳的市場定位來推動這場運動、壯大這場運動。","We use the fact that the positioning is sublime to foster this movement, augment this movement."],[320.58,326.187,"而我們要做這件事的方式，就跟我們過去一樣，就像我們當初在情報與國防領域為西方所做的那樣，在那裡，","And what we are going to do this the way we did it, exactly what we did in intel and defense for the West, where,"],[326.187,335.42,"你知道，很多東西背後是我們在驅動，雖然這有點爭議，烏克蘭就是一個例子，我們的第一個承諾就是真正讓它管用。","you know, we power a lot of the things, because I'm somewhat controversially, Ukraine is an example, where our first commitment is actually to make it work."],[335.84,337.84,"我們的第二個承諾是讓它運作得更好。","Our second commitment is to make it work better."],[338.2,340.4,"第三個承諾是確保你們真正擁有它。","The third commitment is to make sure you own it."],[340.76,342.16,"然後我們也想賺點錢。","And then we also want to make some money."],[342.16,349.04,"所以基本上，我們從一開始就相信，應該在你們賺到錢之後，我們才收錢。","So it's like we believe from the beginning that we should get paid after you get paid, basically."],[349.7,359.48,"而我們參與的、你們也參與其中的這場運動，是攸關西方、攸關美國的基石性運動。","And this movement that we are involved in, you're involved in, is the cornerstone movement for the West, for America."],[359.48,371.26,"因為如果企業沒有主權、如果你無法掌控自己的獨特優勢、如果你無法打造屬於並能留住的東西，就不可能有政治與經濟的穩定，","Because there is no way to have political and economic stability where enterprises are not sovereign, where you do not control your alpha, where you're not able to build things that you keep,"],[371.26,375.4,"你就無法公平競爭並擊敗你的競爭對手，","where you're not able to compete fairly and beat people you're competing against,"],[375.4,384.14,"因為你做出的成果正透過封閉模型轉移給他們；而關鍵是，你從運算到執行都擁有整個技術堆疊。","because what you've done is being transferred to them via a closed model, where you own the stack from compute to execution."],[385.16,390.5,"而這場運動將會帶來改變，而且主要會改變美國。","And that movement is a movement that is going to just, it also is going to transform primarily America."],[390.66,393.02,"話說回來，我人生有一半的時間都在歐洲度過。","Now, we are now, I spent half my life in Europe."],[393.18,397.16,"我非常希望歐洲能發展得好。","I'm wickedly pro-Europe doing well."],[397.32,401.06,"歐洲確實有些地區表現得不錯，大體上就是與俄羅斯接壤的那些國家。","There are parts of Europe that are actually doing well, those with the Russian border by and large."],[401.06,405.74,"但這主要是一場美國的運動，一場正在美國發生的運動。","But this is primarily an American, taking place in American movement."],[406.66,411.78,"而這個國家的 GDP 以及在座的各家企業，正站在這場運動的最前線。","And the GDP of this country and the enterprises in this room are at the forefront of it."],[412.26,418.64,"而本體論、主權、我們完全一致的目標、美國的合作夥伴，正是這一切真正的基石。","And ontology, sovereignty, our full alignment, U.S. partners are really the cornerstone of this."],[418.82,422.64,"最後一點，但或許同樣重要的是，這場運動還處於萌芽階段。","And last, maybe not least, this movement's in its infancy."],[423.16,431.98,"當我們剛進入國防科技領域時，有一次我跟一位非常著名的參議員聊天，他問我：你覺得我們應該花多少錢在現代化科技上？","You know, when we went into defense tech, there was like, I once told somebody, a very famous senator, he's like, well, how much do you think we should spend on modern technology?"],[432.42,436.86,"我當時就說，如果我們能拿到國防部（DOD）預算的 1%，那就太驚人了。","I was like, you know, if we could get 1% of the DOD budget, that would be phenomenal."],[437.04,441.54,"結果這位非常、非常精明的參議員說，不可能會有人同意的。","And this very, very shrewd senator was like, there's no way anyone's going to go for that."],[441.88,443.14,"這大概是 7 年前的事了。","This was like seven years ago."],[443.4,445.94,"現在，每個人都支持現代化。","Now, everyone is in favor of modernization."],[445.94,456.94,"企業導入 AI 系統架構的情況，也完全一模一樣。","And this is exactly the same thing with, you know, adoption of AISI architecture in enterprise."],[457.36,460.1,"看起來好像已經……大家覺得這市場已經很大了。","It looks, it's already, people think it's big."],[460.12,460.5,"其實還不算大。","It's not big."],[460.52,462.0,"它未來將會涵蓋整家企業。","It's going to be the whole enterprise."],[462.22,463.26,"你們要如何做決策？","How do you decision things?"],[463.52,465.24,"你們要如何掌控自己的供應鏈？","How do you own your supply chain?"],[465.36,466.56,"你們要如何讓這一切變得透明？","How do you make that transparent?"],[466.94,469.02,"你們要如何用有效率的方式打造產品？","How do you build things in a way that's efficient?"],[469.1,474.66,"你們要如何提升員工技能，讓他們變得更有價值、更開心，並支持創新？","How do you upscale workers so that they keep, they become more valuable and happier and support innovation?"],[474.66,477.18,"你們要如何確保股東能獲得回報？","How do you make sure that your shareholders get value?"],[477.28,480.62,"你們要如何在企業依然屬於你們的前提下，重塑你們的企業？","How do you rebuild your enterprise while the enterprise is still yours?"],[481.1,488.2,"這就是現況，而且從 Palantir 內部的角度來看，這也是我們有史以來最酷的時刻。","And so this is, and I would also say from the internal perspective of Palantir, it's the coolest time we've ever had."],[488.46,493.02,"或許除了最初那幾年之外吧，但那時候我們幾乎隨時都快倒閉了。","It may be except for in the first couple of years, but we were almost going out of business the whole time."],[493.36,495.9,"所以那時候除了每個星期五之外都很酷。","So that was cool except for every Friday."],[496.0,502.78,"我當時就在想，到底誰會……事實上，Palantir 的領導層大多是這樣挑出來的，因為我想，就算公司沒錢了，這群人還是會繼續工作。","I was like, well, who's getting, in fact, the leaders of Palantir mostly picked because I figured, well, these are the people who keep working when we run out of money."],[502.78,506.96,"你在 Palantir 就是這樣拿到領導職位的。","So it's like, that's how you got a leadership position at Palantir."],[507.22,510.32,"就是說，你們就是那群會繼續做下去的人。","It's like, you are the people that would keep working."],[510.8,512.54,"現場也有很多 Palantir 員工。","And I mean, you have Palantirians here."],[512.9,522.22,"我們經歷過 18 年沒賺錢的日子，還因為採用 FDE、本體論、真正關心客戶和合作夥伴而飽受嘲笑。","We've had, I mean, we had 18 years of being not profitable and being derided for having FDEs, ontology, actually caring about customers, partners."],[522.22,530.82,"而在內部，你們現在所互動的 Palantir，在我看來正處於最有趣、最酷的時期。","And internally, you are now interacting with the Palantir that, in my perspective, is the most fun, the coolest to be."],[530.88,532.38,"而各位也都在為這一切做出貢獻。","And you guys are contributing to that."],[532.64,534.2,"是什麼讓 Palantir 變得這麼有趣？","Like, what makes Palantir so much fun?"],[534.7,535.96,"這有內部版本的答案。","Well, there's the internal version."],[535.96,545.82,"這也是因為我們正在解決最有趣的主權技術堆疊難題、推動創新，並真正參與這種重大變革。","It's also working on the most interesting sovereign stack problems, driving innovation and really being part of that kind of monumental change."],[546.16,552.76,"坦白說，我們知道另一種選擇是什麼：要嘛你擁有主權，要嘛我們全都受人支配。","And quite frankly, we know that the alternative is either you are sovereign or we're all subjugated."],[552.76,558.0,"所以，我們對那種任人支配的把戲沒興趣。","So we're, you know, we're not interested in the subjugation dance."],[558.82,561.12,"因此，希望大家今天玩得開心。","So with that, I hope you have a lot of fun."],[561.32,562.26,"我們現在玩得很開心。","We're having a lot of fun."],[562.84,564.48,"是啊，現在真的是很酷的時刻。","And yeah, it's a really cool time."],[564.7,569.0,"大家都以為革命總是少不了性與毒品。","And, you know, people think revolutions involve sex and drugs."],[569.04,569.8,"有時候確實如此。","And sometimes they do."],[570.06,573.28,"但有時候，革命也包含努力工作，以及從努力工作中獲得樂趣。","But sometimes they also involve hard work and fun having hard work."],[573.6,576.7,"對你們這些 Palantir 員工來說，很遺憾，這就是你們身處的革命。","And that's, unfortunately for you Palantirians, that's the revolution you're in."],[576.7,580.44,"反正其他那些事在你們身上本來就行不通。","That the other stuff isn't working out for you anyway."],[580.76,581.7,"乾脆放棄吧。","Just give up on it."],[582.14,585.28,"在 Palantir，我們專注發揮自己的強項。","It's not, you know, at Palantir, we work at our spikes."],[585.62,586.78,"那些東西又不是你們的強項。","Those other things aren't your spikes."],[587.16,588.76,"總有一天會輪到你們的。","Just, it'll happen someday."],[589.62,592.0,"但現在還不是時候。","But, you know, it's not the right time for you now."],[592.3,594.4,"總之，保重。","In any case, take care."],[594.82,595.5,"很高興來到這裡。","It's nice to be here."]]}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('cue-data').textContent);
+var VID=D.video_id, CUES=D.cues, CHAPS=D.chapters, BI=D.bilingual;
+function $(id){return document.getElementById(id);}
+var p=null, cur=-2, curChap=-2, listBuilt=false;
+function find(t){
+  var lo=0, hi=CUES.length-1, r=-1;
+  while(lo<=hi){var m=(lo+hi)>>1; if(CUES[m][0]<=t){r=m;lo=m+1;}else{hi=m-1;}}
+  return (r>=0 && t<CUES[r][1]+0.3)?r:-1;
+}
+function fmt(s){s=Math.floor(s);var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x;}
+function ytUrl(t){return 'https://www.youtube.com/watch?v='+encodeURIComponent(VID)+(t>0?'&t='+Math.floor(t)+'s':'');}
+function show(i){
+  if(i===cur)return;
+  cur=i;
+  var zh=i<0?'':CUES[i][2], en=(i<0||!BI)?'':CUES[i][3];
+  $('zh').textContent=zh; $('ov-zh').textContent=zh;
+  if(BI){$('en').textContent=en; $('ov-en').textContent=en;}
+  $('ov-box').style.display=(zh||en)?'inline-block':'none';
+  var l=$('list');
+  if(!l.hidden && listBuilt){
+    var old=l.querySelector('li.on'); if(old){old.classList.remove('on');old.firstChild.removeAttribute('aria-current');}
+    var e=l.children[i];
+    if(e){e.classList.add('on');e.firstChild.setAttribute('aria-current','true');
+      var top=e.offsetTop-l.offsetTop; if(top<l.scrollTop||top>l.scrollTop+l.clientHeight-e.offsetHeight){l.scrollTop=top-l.clientHeight/3;}}
+  }
+}
+function syncChap(t){
+  var sel=$('chap'); if(!sel)return;
+  var k=-1; for(var j=0;j<CHAPS.length;j++){if(CHAPS[j][0]<=t)k=j;}
+  if(k<0)k=0;
+  if(k!==curChap && document.activeElement!==sel){curChap=k; sel.selectedIndex=k;}
+}
+function now(){return (p&&p.getCurrentTime)?(p.getCurrentTime()||0):T0;}
+function tick(){if(p&&p.getCurrentTime){var t=p.getCurrentTime()||0; show(find(t)); syncChap(t);}}
+function seek(t){
+  if(p&&p.seekTo){p.seekTo(t,true); if(p.playVideo)p.playVideo();}
+  show(find(t+0.01)); syncChap(t);
+}
+function fallback(code){
+  $('yt-fallback').hidden=false;
+  $('yt-err').textContent=(code!==null&&code!==undefined)?'（錯誤碼 '+code+'）':'';
+  $('yt-link').href=ytUrl(now());
+}
+function parseT(){
+  var m=/[?&]t=([^&#]+)/.exec(location.search); if(!m)return 0;
+  var v=decodeURIComponent(m[1]).trim(), h;
+  if(/^\d+(\.\d+)?s?$/.test(v))return parseFloat(v);
+  if((h=/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/.exec(v)))return h[3]!==undefined?(+h[1])*3600+(+h[2])*60+(+h[3]):(+h[1])*60+(+h[2]);
+  if((h=/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/.exec(v))&&v)return (+(h[1]||0))*3600+(+(h[2]||0))*60+(+(h[3]||0));
+  return 0;
+}
+var T0=parseT();
+function init(){
+  if(p)return;
+  p=new YT.Player('yt',{videoId:VID,
+    playerVars:{playsinline:1,rel:0,cc_load_policy:0,start:Math.floor(T0)},
+    events:{onError:function(e){fallback(e?e.data:null);}}});
+  setInterval(tick,200);
+}
+window.onYouTubeIframeAPIReady=init;
+if(window.YT&&window.YT.Player){init();}
+else{var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){fallback(null);};document.head.appendChild(s);}
+if(T0>0){show(find(T0));syncChap(T0);}else{syncChap(0);}
+
+function toggle(btn,ids){
+  var hide=!$(ids[0]).hidden;
+  ids.forEach(function(id){$(id).hidden=hide;});
+  btn.setAttribute('aria-pressed',hide?'false':'true');
+}
+if($('tz'))$('tz').addEventListener('click',function(){toggle(this,['zh','ov-zh']);});
+if($('te'))$('te').addEventListener('click',function(){toggle(this,['en','ov-en']);});
+$('sp').addEventListener('change',function(e){if(p&&p.setPlaybackRate)p.setPlaybackRate(+e.target.value);});
+if($('chap'))$('chap').addEventListener('change',function(e){seek(+e.target.value);});
+
+$('tl').addEventListener('click',function(){
+  var l=$('list');
+  l.hidden=!l.hidden;
+  this.setAttribute('aria-pressed',l.hidden?'false':'true');
+  if(!l.hidden&&!listBuilt){
+    var frag=document.createDocumentFragment();
+    CUES.forEach(function(c,i){
+      var li=document.createElement('li'), b=document.createElement('button');
+      b.type='button';
+      var ts=document.createElement('span'); ts.className='ts'; ts.textContent=fmt(c[0]);
+      var z=document.createElement('span'); z.className='lz'; z.textContent=c[2];
+      b.appendChild(ts); b.appendChild(z);
+      if(BI){var e=document.createElement('span'); e.className='le'; e.lang='en'; e.textContent=c[3]; b.appendChild(e);}
+      b.setAttribute('aria-label',fmt(c[0])+' '+c[2]);
+      b.addEventListener('click',function(){seek(c[0]);});
+      li.appendChild(b); frag.appendChild(li);
+    });
+    l.appendChild(frag); listBuilt=true;
+  }
+  var keep=cur; cur=-2; show(keep);
+});
+
+var box=$('player-box'), fsBtn=$('fs');
+var noDivFs=/iPhone|iPod/i.test(navigator.userAgent)||!(box.requestFullscreen||box.webkitRequestFullscreen);
+function isFs(){return box.classList.contains('is-web-fs')||!!(document.fullscreenElement||document.webkitFullscreenElement);}
+function fsUI(on){fsBtn.setAttribute('aria-pressed',on?'true':'false');fsBtn.textContent=on?'結束全螢幕':'全螢幕字幕';}
+function webFs(){box.classList.add('is-web-fs');document.body.style.overflow='hidden';fsUI(true);$('fs-close').focus();}
+function enterFs(){
+  if(noDivFs){webFs();return;}
+  try{var r=box.requestFullscreen?box.requestFullscreen():box.webkitRequestFullscreen(); if(r&&r.catch)r.catch(webFs);}catch(e){webFs();}
+}
+function exitFs(){
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+    try{if(document.exitFullscreen)document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();}catch(e){}
+  }
+  if(box.classList.contains('is-web-fs')){box.classList.remove('is-web-fs');document.body.style.overflow='';}
+  fsUI(false);
+}
+fsBtn.addEventListener('click',function(){if(isFs())exitFs();else enterFs();});
+$('fs-close').addEventListener('click',function(e){e.stopPropagation();exitFs();fsBtn.focus();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('is-web-fs'))exitFs();});
+function onNative(){var n=!!(document.fullscreenElement||document.webkitFullscreenElement);if(n||!box.classList.contains('is-web-fs'))fsUI(n);}
+document.addEventListener('fullscreenchange',onNative);
+document.addEventListener('webkitfullscreenchange',onNative);
+})();
+</script>
+</body>
+</html>
